@@ -165,3 +165,33 @@ html {
 .btn-readmore {
   margin-top: 20px;
 }
+
+.nav-links li {
+  position: relative;
+}
+/* Ẩn dropdown ban đầu */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #495057;
+  min-width: 180px;
+  padding: 10px 0;
+  border-radius: 3px;
+  z-index: 1000;
+}
+/* Hiển thị dropdown khi di chuột vào mục cha */
+.nav-links li:hover > .dropdown-menu {
+  display: block;
+}
+/* Tùy chỉnh cho các mục trong dropdown */
+.dropdown-menu li a {
+  padding: 8px 15px;
+  color: #fff;
+  display: block;
+  text-decoration: none;
+}
+.dropdown-menu li a:hover {
+  background-color: #757a80;
+}
