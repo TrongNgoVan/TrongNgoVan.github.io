@@ -20,7 +20,10 @@
     <!-- Custom CSS (có thể tách ra file style.css) -->
 
   </head>
-
+  <script>
+    // Tải nội dung sidebar từ file bên ngoài
+    $("#sidebar-container").load("sidebar.html");
+  </script>
   <body>
     <div class="main-wrapper">
       <!-- Sidebar bên trái -->
@@ -32,9 +35,9 @@
         <ul class="nav-links">
           <li><a href="#">Trang chủ</a></li>
           <li>
-            <a href="linhvuc.html">Lĩnh vực quan tâm <i class="fas fa-caret-down"></i></a>
+            <a>Chia sẻ của Trọng<i class="fas fa-caret-down"></i></a>
             <ul class="dropdown-menu">
-              <li><a href="AI/blog.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="AI/index.html">Trí tuệ nhân tạo</a></li>
               <li><a href="#">Công nghệ phần mềm</a></li>
               <li><a href="#">Dữ liệu</a></li>
               <li><a href="#">Vật lý và tự nhiên</a></li>
@@ -42,7 +45,7 @@
             </ul>
           </li>
           <li>
-            <a href="blogs.html">Bài viết của Trọng <i class="fas fa-caret-down"></i></a>
+            <a>Dự án của Trọng<i class="fas fa-caret-down"></i></a>
             <ul class="dropdown-menu">
               <li><a href="AI/blog.html">Trí tuệ nhân tạo</a></li>
               <li><a href="#">Công nghệ phần mềm</a></li>
@@ -51,7 +54,6 @@
               <li><a href="#">Điện & Điện tử</a></li>
             </ul>
           </li>
-          <li><a href="projects.html">Dự án của Trọng</a></li>
           <li><a href="news.html">Tin tức nổi bật</a></li>
   
         </ul>
@@ -90,36 +92,7 @@
           </ul>
         </div>
 
-        <!-- Posts -->
-        <!-- <div class="content-topbar">
-          <h1>Posts</h1>
-        </div>
-        <ul class="post-list">
-          <li>
-            <h2>Deploy React với Docker, Nginx</h2>
-            <div class="post-meta">Mar 18, 2021</div>
-            <div class="post-excerpt">
-              Mục lục: Trong bài viết này chúng ta sẽ tìm hiểu cách làm thế nào
-              để deploy ứng dụng React với Docker, Nginx. Tính linh hoạt...
-            </div>
-          </li>
-          <li>
-            <h2>Series về Docker</h2>
-            <div class="post-meta">Mar 11, 2021</div>
-            <div class="post-excerpt">
-              Trong bài viết này, setup docker-compose. Phần lớn mọi thứ bắt đầu
-              từ Docker. Dockerfile, docker-compose, container...
-            </div>
-          </li>
-          <li>
-            <h2>Những câu lệnh Git thông dụng</h2>
-            <div class="post-meta">Mar 02, 2021</div>
-            <div class="post-excerpt">
-              Git là một công cụ không thể thiếu cho developer. Dưới đây là một
-              số câu lệnh Git mà bạn sẽ sử dụng hàng ngày...
-            </div>
-          </li>
-        </ul> -->
+      
       </div>
     </div>
 
