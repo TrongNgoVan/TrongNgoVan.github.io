@@ -16,156 +16,7 @@
     />
     <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="../css/style.css" />
-    <style>
-      /* Cấu trúc tổng thể */
-      body {
-        background-color: #f8f9fa;
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-      }
-      .main-wrapper {
-        display: flex;
-        min-height: 100vh;
-      }
-      /* Menu Toggle */
-      .menu-toggle {
-        display: none;
-        position: fixed;
-        top: 15px;
-        left: 15px;
-        background: #343a40;
-        color: #fff;
-        padding: 10px;
-        border-radius: 5px;
-        z-index: 1100;
-      }
-      .menu-toggle i {
-        font-size: 1.5rem;
-      }
-      /* Sidebar */
-      .sidebar {
-        width: 250px;
-        background-color: #343a40;
-        color: #fff;
-        padding: 20px;
-        flex-shrink: 0;
-      }
-      .sidebar .avatar {
-        width: 100%;
-        border-radius: 50%;
-        margin-bottom: 15px;
-      }
-      .sidebar h4 {
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .nav-links {
-        list-style: none;
-        padding: 0;
-      }
-      .nav-links li {
-        position: relative;
-        margin: 15px 0;
-      }
-      .nav-links li a {
-        color: #fff;
-        text-decoration: none;
-        display: block;
-        padding: 5px;
-      }
-      /* Dropdown menu */
-      .dropdown-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background: #495057;
-        min-width: 180px;
-        padding: 10px 0;
-        border-radius: 3px;
-        z-index: 1000;
-      }
-      .nav-links li:hover > .dropdown-menu {
-        display: block;
-      }
-      .dropdown-menu li a {
-        padding: 8px 15px;
-        color: #fff;
-        text-decoration: none;
-      }
-      .dropdown-menu li a:hover {
-        background-color: #6c757d;
-      }
-      /* Social icons */
-      .social-icons {
-        text-align: center;
-        margin-top: 30px;
-      }
-      .social-icons a {
-        color: #fff;
-        margin: 0 5px;
-        font-size: 18px;
-      }
-      /* Content Area */
-      .content-area {
-        flex: 1;
-        padding: 30px;
-        overflow-y: auto;
-      }
-      header {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-      header h1 {
-        font-size: 2.5rem;
-        color: #333;
-      }
-      article {
-        background: #fff;
-        padding: 20px;
-        border-radius: 5px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-      article section {
-        margin-bottom: 30px;
-      }
-      article section h2 {
-        color: #007bff;
-        border-bottom: 2px solid #007bff;
-        padding-bottom: 5px;
-      }
-      pre {
-        background: #eee;
-        padding: 10px;
-        border-radius: 3px;
-        overflow-x: auto;
-      }
-      .code-sample {
-        font-family: "Courier New", monospace;
-        font-size: 0.9rem;
-      }
-      /* Responsive: hiển thị menu toggle ở mobile */
-      @media (max-width: 768px) {
-        .menu-toggle {
-          display: block;
-        }
-        .sidebar {
-          position: fixed;
-          left: -250px;
-          top: 0;
-          height: 100%;
-          transition: left 0.3s ease;
-        }
-        .sidebar.active {
-          left: 0;
-        }
-        .content-area {
-          margin-left: 0;
-          padding: 20px;
-        }
-      }
-    </style>
+
   </head>
   <body>
     <div class="main-wrapper">
@@ -223,8 +74,13 @@
         <header>
           <h1>Kỹ Thuật Prompting Trong LLMs</h1>
           <p>Tìm hiểu chi tiết các kỹ thuật từ cơ bản đến nâng cao</p>
+          <div class="post-meta">
+            Ngày đăng: 26/02/2025 | Chuyên mục: Trí tuệ nhân tạo - Mô hình ngôn ngữ lớn (LLMs)
+          </div>
         </header>
+        
         <article>
+            
           <!-- 1. Zero-shot Prompting -->
           <section id="zero-shot">
             <h2>1. Zero-shot Prompting</h2>

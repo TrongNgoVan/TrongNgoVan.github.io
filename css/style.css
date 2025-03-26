@@ -155,6 +155,18 @@ html {
   margin-bottom: 20px;
   color: #333;
 }
+
+.content-area {
+  margin-left: 0;
+  padding: 20px;
+}
+
+.content-area {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
 .blog-post {
   background-color: #fff;
   padding: 25px;
@@ -262,3 +274,38 @@ html {
   }
 }
 
+article {
+  background: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+article section {
+  margin-bottom: 30px;
+}
+article section h2 {
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 5px;
+}
+pre {
+  background: #eee;
+  padding: 10px;
+  border-radius: 3px;
+  overflow-x: auto;
+}
+.code-sample {
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+}
+/* Responsive: hiển thị menu toggle ở mobile */
+
+ 
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  header h1 {
+    font-size: 2.5rem;
+    color: #333;
+  }
