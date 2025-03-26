@@ -102,6 +102,14 @@
     <!-- Font Awesome JS (nếu cần) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
 
-    
+    <script>
+      // Điều khiển sidebar hiển thị/ẩn trên mobile
+      const toggleBtn = document.querySelector(".menu-toggle");
+      const sidebar = document.querySelector(".sidebar");
+
+      toggleBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+      });
+    </script>
   </body>
 </html>
