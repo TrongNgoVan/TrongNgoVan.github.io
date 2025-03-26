@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kỹ Thuật Prompting Trong LLMs</title>
+    <!-- Bootstrap CSS (tuỳ chọn) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome (tuỳ chọn) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      /* Cấu trúc tổng thể */
+      body {
+        background-color: #f8f9fa;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .main-wrapper {
+        display: flex;
+        min-height: 100vh;
+      }
+      /* Menu Toggle */
+      .menu-toggle {
+        display: none;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        background: #343a40;
+        color: #fff;
+        padding: 10px;
+        border-radius: 5px;
+        z-index: 1100;
+      }
+      .menu-toggle i {
+        font-size: 1.5rem;
+      }
+      /* Sidebar */
+      .sidebar {
+        width: 250px;
+        background-color: #343a40;
+        color: #fff;
+        padding: 20px;
+        flex-shrink: 0;
+      }
+      .sidebar .avatar {
+        width: 100%;
+        border-radius: 50%;
+        margin-bottom: 15px;
+      }
+      .sidebar h4 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .nav-links {
+        list-style: none;
+        padding: 0;
+      }
+      .nav-links li {
+        position: relative;
+        margin: 15px 0;
+      }
+      .nav-links li a {
+        color: #fff;
+        text-decoration: none;
+        display: block;
+        padding: 5px;
+      }
+      /* Dropdown menu */
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #495057;
+        min-width: 180px;
+        padding: 10px 0;
+        border-radius: 3px;
+        z-index: 1000;
+      }
+      .nav-links li:hover > .dropdown-menu {
+        display: block;
+      }
+      .dropdown-menu li a {
+        padding: 8px 15px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .dropdown-menu li a:hover {
+        background-color: #6c757d;
+      }
+      /* Social icons */
+      .social-icons {
+        text-align: center;
+        margin-top: 30px;
+      }
+      .social-icons a {
+        color: #fff;
+        margin: 0 5px;
+        font-size: 18px;
+      }
+      /* Content Area */
+      .content-area {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+        color: #333;
+      }
+      article {
+        background: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      article section {
+        margin-bottom: 30px;
+      }
+      article section h2 {
+        color: #007bff;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+      }
+      pre {
+        background: #eee;
+        padding: 10px;
+        border-radius: 3px;
+        overflow-x: auto;
+      }
+      .code-sample {
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+      }
+      /* Responsive: hiển thị menu toggle ở mobile */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: block;
+        }
+        .sidebar {
+          position: fixed;
+          left: -250px;
+          top: 0;
+          height: 100%;
+          transition: left 0.3s ease;
+        }
+        .sidebar.active {
+          left: 0;
+        }
+        .content-area {
+          margin-left: 0;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <!-- Menu Toggle (mobile) -->
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <!-- Sidebar bên trái -->
+      <aside class="sidebar">
+        <img src="../img/avatar.jpg" alt="Ảnh đại diện" class="avatar" />
+        <h4>Ngọ Văn Trọng</h4>
+        <!-- Menu -->
+        <ul class="nav-links">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li>
+            <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li>
+            <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li><a href="../news.html">Tin tức nổi bật</a></li>
+        </ul>
+        <!-- Social icons -->
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ngovantrong1308" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/trong-ngo-van-589793333/"
+            title="LinkedIn"
+          >
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/TrongNgoVan" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </aside>
+      <!-- Nội dung chính (Blog) -->
+      <div class="content-area">
+        <header>
+          <h1>Kỹ Thuật Prompting Trong LLMs</h1>
+          <p>Tìm hiểu chi tiết các kỹ thuật từ cơ bản đến nâng cao</p>
+        </header>
+        <article>
+          <!-- 1. Zero-shot Prompting -->
+          <section id="zero-shot">
+            <h2>1. Zero-shot Prompting</h2>
+            <p>
+              <strong>Định nghĩa:</strong> Đây là kỹ thuật đưa ra yêu cầu mà không cung cấp bất kỳ ví dụ mẫu nào. Mô hình sẽ dựa trên kiến thức đã được huấn luyện và hiểu biết từ prompt để thực hiện nhiệm vụ.
+            </p>
+            <p><strong>Ưu điểm:</strong> Nhanh chóng, đơn giản và thích hợp cho các nhiệm vụ không quá phức tạp.</p>
+            <p><strong>Hạn chế:</strong> Đầu ra có thể không ổn định nếu prompt chưa đủ cụ thể.</p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Viết một đoạn văn giải thích về tác động của biến đổi khí hậu đến nông nghiệp."
+            </pre>
+          </section>
+
+          <!-- 2. Few-shot Prompting -->
+          <section id="few-shot">
+            <h2>2. Few-shot Prompting</h2>
+            <p>
+              <strong>Định nghĩa:</strong> Bao gồm việc cung cấp một vài ví dụ mẫu cùng với prompt giúp mô hình hiểu được định dạng, phong cách hoặc cách thức trả lời mà bạn mong muốn.
+            </p>
+            <p><strong>Ưu điểm:</strong> Tăng tính cụ thể và hướng dẫn mô hình tốt hơn, tạo đầu ra sát yêu cầu.</p>
+            <p><strong>Hạn chế:</strong> Cần lựa chọn ví dụ mẫu phù hợp; quá nhiều ví dụ có thể làm vượt quá giới hạn context của mô hình.</p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Dưới đây là một vài ví dụ về cách dịch tiếng Anh sang tiếng Việt:
+
+English: 'Good morning.' -> Vietnamese: 'Chào buổi sáng.'
+English: 'How are you?' -> Vietnamese: 'Bạn khỏe không?'
+
+Dịch câu sau: 'I love programming.'"
+            </pre>
+          </section>
+
+          <!-- 3. Prompt Chaining -->
+          <section id="prompt-chaining">
+            <h2>3. Prompt Chaining</h2>
+            <p>
+              <strong>Định nghĩa:</strong> Phương pháp chia nhiệm vụ phức tạp thành nhiều bước nhỏ, đầu ra của bước này là đầu vào của bước kế tiếp.
+            </p>
+            <p><strong>Ưu điểm:</strong> Giúp xử lý các nhiệm vụ phức tạp theo từng bước logic, giảm rủi ro sai sót.</p>
+            <p><strong>Hạn chế:</strong> Cần xây dựng chuỗi prompt cẩn thận để đảm bảo tính liên tục và logic giữa các bước.</p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Bước 1: Tóm tắt nội dung của bài báo dưới đây.
+Bước 2: Liệt kê 3 điểm chính từ tóm tắt.
+Bước 3: Dựa trên 3 điểm chính, viết một đoạn văn ngắn bình luận."
+            </pre>
+          </section>
+
+          <!-- 4. Chain-of-thought Prompting -->
+          <section id="chain-of-thought">
+            <h2>4. Chain-of-thought Prompting</h2>
+            <p>
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình trình bày quá trình suy nghĩ, liệt kê các bước tư duy trước khi đưa ra kết quả cuối cùng.
+            </p>
+            <p><strong>Ưu điểm:</strong> Tăng tính minh bạch của quá trình ra quyết định và giúp giảm sai sót trong các bài toán logic phức tạp.</p>
+            <p><strong>Hạn chế:</strong> Đầu ra có thể dài dòng nếu không có chỉ dẫn về mức độ chi tiết cần thiết.</p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Hãy giải bài toán sau và liệt kê từng bước suy nghĩ của bạn: 
+Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là bao nhiêu?"
+            </pre>
+          </section>
+
+          <!-- 5. Mã lập trình trong Prompt -->
+          <section id="code-in-prompt">
+            <h2>5. Mã Lập Trình Trong Prompt</h2>
+            <p>
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình tạo ra hoặc giải thích đoạn mã lập trình để thực hiện một nhiệm vụ cụ thể.
+            </p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Viết một hàm Python để tính tổng các số trong một danh sách. Sau đó, giải thích logic của hàm này."
+            </pre>
+          </section>
+
+          <!-- 6. React, Reflection & Self-Consistency -->
+          <section id="react-reflection">
+            <h2>6. Các Kỹ Thuật: React, Reflection & Self-Consistency</h2>
+            <h3>React</h3>
+            <p>
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình “phản ứng” với thông tin đã được cung cấp, đưa ra nhận xét hoặc phân tích chi tiết.
+            </p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Hãy phân tích đoạn văn sau và đưa ra phản ứng, nêu rõ những điểm mạnh và điểm yếu của nội dung."
+            </pre>
+            <h3>Reflection</h3>
+            <p>
+              <strong>Định nghĩa:</strong> Cho phép mô hình tự đánh giá và cải thiện đầu ra của mình sau khi trả lời.
+            </p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Viết một đoạn văn tóm tắt về chủ đề X. Sau đó, hãy xem xét lại và chỉnh sửa đoạn văn sao cho logic và mạch lạc hơn."
+            </pre>
+            <h3>Self-Consistency</h3>
+            <p>
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình tạo ra nhiều phiên bản đầu ra cho cùng một prompt, sau đó lựa chọn kết quả tốt nhất dựa trên sự nhất quán.
+            </p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Hãy tạo ra 3 phiên bản câu trả lời cho câu hỏi sau: 'Giải thích tác động của AI đối với ngành y tế.' Sau đó, chọn phiên bản mà bạn cho là tốt nhất và giải thích lý do."
+            </pre>
+          </section>
+
+          <!-- 7. Prompt Đa Thể Thức -->
+          <section id="multi-modal">
+            <h2>7. Prompt Đa Thể Thức</h2>
+            <p>
+              <strong>Định nghĩa:</strong> Kết hợp nhiều loại dữ liệu như văn bản, hình ảnh, video, và âm thanh trong một prompt để khai thác các mô hình đa modal.
+            </p>
+            <p><strong>Ví dụ:</strong></p>
+            <pre class="code-sample">
+"Dựa trên đoạn văn sau và hình ảnh đính kèm, hãy tạo một bài thuyết trình ngắn về xu hướng phát triển công nghệ AI."
+            </pre>
+          </section>
+
+          <!-- 8. Ứng dụng hỗ trợ học tập và giảng dạy -->
+          <section id="education">
+            <h2>8. Ứng Dụng Trong Học Tập Và Giảng Dạy</h2>
+            <p>Sử dụng các kỹ thuật prompting để:</p>
+            <ul>
+              <li>Tạo dàn ý cho slides bài giảng.</li>
+              <li>Soạn các câu hỏi trắc nghiệm kèm đáp án.</li>
+              <li>Tạo tài liệu học tập tự động.</li>
+            </ul>
+          </section>
+
+          <!-- Tổng Kết -->
+          <section id="conclusion">
+            <h2>Tổng Kết</h2>
+            <p>
+              Mỗi kỹ thuật prompting có những ưu và hạn chế riêng. Việc lựa chọn và kết hợp đúng các kỹ thuật – từ zero-shot, few-shot, prompt chaining, chain-of-thought đến các phương pháp nâng cao như React, Reflection, và Self-Consistency – sẽ giúp tối ưu hóa đầu ra từ LLMs. Điều này không chỉ nâng cao độ chính xác và mạch lạc của kết quả mà còn mở rộng khả năng ứng dụng trong nhiều lĩnh vực như tạo nội dung, lập trình, giảng dạy và sản xuất nội dung đa phương tiện.
+            </p>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS (tuỳ chọn) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Xử lý menu toggle cho mobile
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sidebar = document.querySelector('.sidebar');
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+      });
+    </script>
+  </body>
+</html>
