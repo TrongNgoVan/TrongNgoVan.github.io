@@ -17,14 +17,20 @@ html {
   overflow: hidden;
 }
 
+
+
+
+
 /* Sidebar bên trái */
 .sidebar {
-  width: 300px;
+  width: 250px;
   background: linear-gradient(180deg, #0812a7 0%, #1f1f1f 100%);
   color: #fff;
   padding: 40px 20px;
   display: flex;
   flex-direction: column;
+  position: relative; /* Để có thể định vị dropdown nếu cần */
+  transition: left 0.3s; /* Dùng cho mobile toggle */
   align-items: center;
 }
 .sidebar img.avatar {
@@ -178,8 +184,8 @@ html {
 .dropdown-menu {
   display: none;
   position: absolute;
-  top: 100%;
-  left: 0;
+  top: 0;
+  left: 100%;
   background: #495057;
   min-width: 180px;
   padding: 10px 0;
@@ -200,34 +206,8 @@ html {
 .dropdown-menu li a:hover {
   background-color: #757a80;
 }
-@media (max-width: 768px) {
-  .sidebar {
-    position: fixed;
-    width: 250px;
-    left: -260px;
-    top: 0;
-    height: 100%;
-    transition: left 0.3s;
-  }
-  .sidebar.show {
-    left: 0;
-  }
-  .menu-toggle {
-    display: block;
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    background: #2c3e50;
-    color: white;
-    padding: 10px;
-    border-radius: 5px;
-    z-index: 1050;
-    cursor: pointer;
-  }
-}
-.menu-toggle {
-  display: none;
-}
+
+
 
 .nav-links li {
   list-style: none;
@@ -242,3 +222,42 @@ html {
   margin-right: 10px;
 }
 
+
+
+
+
+
+
+
+/* MENU TOGGLE CHO MOBILE */
+.menu-toggle {
+  display: none; /* Ẩn trên desktop */
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #2c3e50;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  z-index: 1050;
+  cursor: pointer;
+}
+
+/* MEDIA QUERY: MOBILE */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -270px; /* Ẩn sidebar ra ngoài màn hình */
+    top: 0;
+    height: 100%;
+  }
+  .sidebar.show {
+    left: 0; /* Khi bấm nút toggle, sidebar trượt vào */
+  }
+  .content-area {
+    margin-left: 0; /* Nội dung full width */
+  }
+  .menu-toggle {
+    display: block; /* Hiển thị nút trên mobile */
+  }
+}
