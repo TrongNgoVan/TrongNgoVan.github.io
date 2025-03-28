@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài viết về Trí tuệ nhân tạo - Ngọ Văn Trọng</title>
+    <!-- Bootstrap 5 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Favicon -->
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+
+    </style>
+  </head>
+  <body>
+    <div class="main-wrapper d-flex">
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <!-- Sidebar bên trái -->
+      <aside class="sidebar">
+        <img src="../img/avatar.jpg" alt="Ảnh đại diện" class="avatar" />
+        <h4>Ngọ Văn Trọng</h4>
+        <!-- Menu -->
+        <ul class="nav-links">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li>
+            <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li>
+            <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li><a href="../news.html">Tin tức nổi bật</a></li>
+        </ul>
+        <!-- Social icons -->
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ngovantrong1308" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/trong-ngo-van-589793333/" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/TrongNgoVan" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Nút menu toggle hiển thị trên mobile -->
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <!-- Nội dung bên phải -->
+      <div class="content-area flex-grow-1" style="padding: 20px;">
+        <div class="container">
+          <h1 class="mb-4">Tổng quan các bài viết về Trí tuệ nhân tạo</h1>
+
+          <div class="card mb-3">
+            <div class="row g-0 align-items-center">
+              <!-- Cột chứa ảnh -->
+              <div class="col-md-2 text-center">
+                <img
+                  src="img/blog0.jpg"
+                  alt="Các kiến trúc lập trình"
+                  class="img-fluid rounded-start"
+                />
+              </div>
+              <!-- Cột chứa nội dung -->
+              <div class="col-md-10">
+                <div class="card-body">
+                  <h2 class="card-title h5">
+                    <a href="bai0.html" class="text-decoration-none">
+                      Các kiến trúc lập trình phổ biến trong công nghệ phần mềm.
+                    </a>
+                  </h2>
+                  <div class="post-meta mb-2">
+                    <small>Ngày đăng: 23/05/2024</small>
+                  </div>
+                  <p class="card-text">
+                    Trong lĩnh vực công nghệ phần mềm, việc phải am hiểu các kiến trúc lập trình phổ biến để phát triển ứng dụng linh hoạt là điều cần thiết...
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+    
+
+
+          
+
+          <!-- Có thể thêm nhiều bài viết khác ở đây -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+    <script>
+      // Điều khiển sidebar hiển thị/ẩn trên mobile
+      const toggleBtn = document.querySelector(".menu-toggle");
+      const sidebar = document.querySelector(".sidebar");
+
+      toggleBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>

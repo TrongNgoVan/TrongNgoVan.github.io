@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chia sẻ tri thức cùng Ngọ Văn Trọng!</title>
+    <!-- Bootstrap 5 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Favicon (nếu cần) -->
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <div class="main-wrapper">
+      <!-- Sidebar bên trái -->
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <aside class="sidebar">
+        <img src="../img/avatar.jpg" alt="Ảnh đại diện" class="avatar" />
+        <h4>Ngọ Văn Trọng</h4>
+        <!-- Menu -->
+        <ul class="nav-links">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li>
+            <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li>
+            <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li><a href="../news.html">Tin tức nổi bật</a></li>
+        </ul>
+        <!-- Social icons -->
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ngovantrong1308" title="Facebook"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/trong-ngo-van-589793333/"
+            title="LinkedIn"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+          <a href="https://github.com/TrongNgoVan" title="GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
+        </div>
+      </aside>
+
+      <!-- Nội dung bên phải -->
+      <div class="content-area">
+        <!-- Bài viết Blog -->
+        <div class="blog-post">
+          <h2>Các kiến trúc lập trình phổ biến và vai trò của API</h2>
+          <div class="post-meta">
+            Ngày đăng: 01/04/2025 | Chuyên mục: Công nghệ, Kiến trúc phần mềm
+          </div>
+          <div class="post-content">
+            <p>
+              Trong bài viết này, chúng ta cùng tìm hiểu về một số kiến trúc lập trình phổ biến như MVC, SPA, Microservices và phân tích vai trò của API trong việc kết nối các hệ thống.
+            </p>
+            <h3>1. Kiến trúc Model - View - Controller (MVC)</h3>
+            <p>
+              MVC là kiến trúc truyền thống, nơi <strong>Model</strong> xử lý dữ liệu và tương tác với database, <strong>Controller</strong> nhận các yêu cầu từ Client và gọi Model để xử lý, sau đó chuyển kết quả sang <strong>View</strong> để render giao diện. Toàn bộ các thành phần này thường chạy trên cùng một tiến trình và được render trên server-side. Điều này phù hợp với các ứng dụng nội bộ, nơi giao diện đơn giản và tốc độ tải trang nhanh, mặc dù mỗi lần thay đổi giao diện thường yêu cầu tải lại trang.
+            </p>
+            <h3>2. Kiến trúc Single Page Application (SPA)</h3>
+            <p>
+              Trong SPA, Frontend (FE) và Backend (BE) được tách rời và chạy trên các tiến trình hoặc máy chủ khác nhau. FE được triển khai dưới dạng mã nguồn tĩnh (HTML, CSS, JS) được cung cấp bởi một server (ví dụ: Node.js, Nginx) và được tải về trình duyệt của người dùng. Sau đó, FE gọi API từ BE để lấy dữ liệu và cập nhật giao diện động mà không cần tải lại trang. Kiến trúc này mang lại trải nghiệm người dùng mượt mà hơn, mặc dù tốc độ phản hồi có thể chậm hơn so với MVC truyền thống.
+            </p>
+            <h3>3. Kiến trúc Client - Server</h3>
+            <p>
+              Trong mô hình Client - Server, <strong>Client</strong> (thường là trình duyệt hoặc ứng dụng) chứa mã nguồn, logic và có thể có cơ sở dữ liệu riêng. Khi sử dụng lập trình web truyền thống, nếu BE và FE được triển khai chung, trình duyệt sẽ gọi trực tiếp đến BE và nhận giao diện cũng như dữ liệu được render từ server. Ngược lại, nếu FE và BE được tách biệt (ví dụ: FE chạy trên Node.js và BE trên Flask), trình duyệt sẽ tải mã nguồn FE từ server FE, sau đó mã JS trên trình duyệt sẽ gọi trực tiếp API đến BE để nhận dữ liệu.
+            </p>
+            <h3>4. Kiến trúc Microservices</h3>
+            <p>
+              Microservices là kiến trúc trong đó các service (ví dụ: quản lý người dùng, đơn hàng, thanh toán, AI) hoạt động độc lập, có thể triển khai trên các tiến trình hoặc máy chủ riêng và giao tiếp với nhau qua API. Mỗi service có thể sở hữu database riêng, giúp hệ thống dễ dàng mở rộng và bảo trì. API ở đây đóng vai trò là cầu nối giữa các service, cho phép chúng tương tác mà không lộ chi tiết nội bộ.
+            </p>
+            <h3>Vai trò của API</h3>
+            <p>
+              API (Application Programming Interface) là giao diện lập trình ứng dụng, cho phép các hệ thống giao tiếp với nhau. Thay vì cho phép Client gọi trực tiếp vào các phương thức nội bộ của server, API cung cấp các endpoint được định nghĩa rõ ràng để Client có thể sử dụng dịch vụ một cách an toàn. Điều này không chỉ tăng cường bảo mật mà còn giúp tách biệt logic giữa FE và BE, tạo điều kiện cho việc mở rộng hệ thống.
+            </p>
+            <p>
+              Ví dụ, trong kiến trúc SPA, trình duyệt của người dùng sẽ tải mã nguồn FE từ server Node.js và sau đó gọi API trực tiếp đến BE (ví dụ: Flask) để lấy dữ liệu. Dù FE và BE được triển khai trên các tiến trình khác nhau, trình duyệt luôn là nơi cuối cùng chạy mã và hiển thị giao diện. Node.js chỉ đóng vai trò cung cấp mã nguồn FE, còn việc thực thi mã JS và gọi API thực sự được thực hiện bởi trình duyệt của người dùng.
+            </p>
+            <p>
+              Nếu BE cung cấp file tĩnh (như ảnh, CSS, JS) thông qua URL, trình duyệt sẽ tải trực tiếp file đó – không cần gọi API xử lý logic. Điều này giúp tối ưu tốc độ và giảm tải cho server.
+            </p>
+          </div>
+          <button class="btn btn-primary btn-readmore" id="readMoreBtn">
+            Đọc thêm <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="extraContent" style="display: none; margin-top: 20px">
+            <p>
+              Tùy thuộc vào quy mô dự án, nếu FE và BE chạy chung, trang web sẽ được render từ một tiến trình duy nhất theo kiến trúc MVC truyền thống. Nếu FE và BE được tách biệt, trình duyệt sẽ tải mã nguồn FE từ một server (ví dụ Node.js) và sau đó gọi API từ BE để lấy dữ liệu – điều này giúp tạo ra trải nghiệm người dùng mượt mà hơn nhưng có thể chậm hơn một chút do các yêu cầu API liên tục.
+            </p>
+            <p>
+              Các kiến trúc như Microservices cho phép triển khai từng service độc lập, giao tiếp qua API, và có thể mở rộng theo từng domain cụ thể (ví dụ: service AI, service bác sĩ, service quản trị…). Tất cả đều hướng đến việc tối ưu hóa hiệu suất, bảo mật và khả năng bảo trì của hệ thống.
+            </p>
+            <p>
+              Cuối cùng, bất kể kiến trúc được triển khai theo cách nào, trình duyệt của người dùng luôn là nơi thực thi mã FE và hiển thị giao diện – Node.js hay bất kỳ server nào chỉ đóng vai trò cung cấp mã nguồn và dữ liệu thông qua các API hoặc URL file tĩnh.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+      // Xử lý sự kiện nút "Đọc thêm"
+      const readMoreBtn = document.getElementById("readMoreBtn");
+      const extraContent = document.getElementById("extraContent");
+
+      readMoreBtn.addEventListener("click", function () {
+        if (extraContent.style.display === "none") {
+          extraContent.style.display = "block";
+          readMoreBtn.innerHTML = 'Ẩn bớt <i class="fas fa-chevron-up"></i>';
+        } else {
+          extraContent.style.display = "none";
+          readMoreBtn.innerHTML =
+            'Đọc thêm <i class="fas fa-chevron-down"></i>';
+        }
+      });
+    </script>
+    <script>
+      // Điều khiển sidebar hiển thị/ẩn trên mobile
+      const toggleBtn = document.querySelector(".menu-toggle");
+      const sidebar = document.querySelector(".sidebar");
+
+      toggleBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
