@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kỹ Thuật Prompting Trong LLMs</title>
+    <!-- Bootstrap CSS (tuỳ chọn) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome (tuỳ chọn) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <!-- Sidebar giữ nguyên -->
+      <!-- Menu Toggle (mobile) -->
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <!-- Sidebar bên trái -->
+      <aside class="sidebar">
+        <img src="../img/avatar.jpg" alt="Ảnh đại diện" class="avatar" />
+        <h4>Ngọ Văn Trọng</h4>
+        <!-- Menu -->
+        <ul class="nav-links">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li>
+            <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="../Software/index.html">Công nghệ phần mềm</a></li>
+              <li><a href="../Data/index.html">Dữ liệu</a></li>
+              <li><a href="../Vatly/index.html">Vật lý và tự nhiên</a></li>
+              <li><a href="../Dientu/index.html">Điện & Điện tử</a></li>
+              <li><a href="../Vienthong/index.html">Viễn thông & Mạng máy tính</a></li>
+              <li><a href="../Chinhtri/index.html">Chính trị</a></li>
+            </ul>
+          </li>
+          <li>
+            <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="#">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Công nghệ phần mềm</a></li>
+              <li><a href="#">Dữ liệu</a></li>
+              <li><a href="#">Vật lý và tự nhiên</a></li>
+              <li><a href="#">Điện & Điện tử</a></li>
+            </ul>
+          </li>
+          <li><a href="../news.html">Tin tức nổi bật</a></li>
+        </ul>
+        <!-- Social icons -->
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ngovantrong1308" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/trong-ngo-van-589793333/"
+            title="LinkedIn"
+          >
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/TrongNgoVan" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </aside>
+      <div class="content-area">
+        <header>
+          <h1>Thế Giới AI Tạo Sinh và Kỹ Thuật Prompting</h1>
+          <p>
+            Khám phá sự phát triển vượt bậc của GenAI và các kỹ thuật điều khiển
+            mô hình
+          </p>
+          <div class="post-meta">
+            Ngày đăng: 20/03/2025 | Chuyên mục: Trí tuệ nhân tạo - Generative AI
+          </div>
+        </header>
+
+        <!-- Phần I: Giới thiệu -->
+        <article>
+          <section id="intro">
+            <h2>I. Giới Thiệu</h2>
+
+            <!-- 1. Tổng quan -->
+            <section id="genai-overview">
+              <h3>1. Tổng quan về AI và GenAI</h3>
+
+              <p>
+                Trong khoảng 2 năm ở lại đây ( bắt đầu từ năm 2023 ), sự bùng nổ
+                của các mô hình ngôn ngữ lớn, các mô hình tạo sinh trong trí tuệ
+                nhân tạo đã tạo ra sự thay đổi đáng kể trong cách học tập,
+                nghiên cứu và làm việc của chúng ta.
+              </p>
+              <img
+                src="image/3.2.png"
+                alt="AI overview"
+                class="content-img float-right"
+              />
+              <p>
+                Với những mô hình trí tuệ nhân tạo truyền thống , toàn bộ việc
+                ra quyết định của mô hình đều dựa trên bộ dữ liệu có sẵn và
+                thông tin(insight) mà nó trích xuất được, quyết định mà nó ra (
+                ví dụ như phân loại, nhận diện, dự đoán,….) thì hoàn toàn cũng
+                đều được fix sẵn dựa trên dữ liệu cũ. Tóm lại, nó không thể tự
+                sinh dữ liệu hay những thông tin mới từ quy luật của thông tin
+                cũ, nó không thể nhận diện được khuôn mặt mà chưa hề được đăng
+                ký trong cơ sở dữ liệu, nó cũng không thể dự đoán dữ liệu của
+                bệnh phổi dựa trên đặc trưng dữ liệu của bệnh tim được, cũng
+                không thể từ đoạn văn bản mà sinh ra hình 3 ảnh, video được. Từ
+                đó những mô hình tạo sinh ra đời để giải quyết những nhiệm vụ
+                tưởng chừng như không thể này.
+              </p>
+
+              <p>
+                Với Generative AI, mô hình có khả năng tự học những ngữ cảnh mới
+                mà người truy vấn đưa ra bằng việc sáng tạo những đặc trưng mới,
+                dữ liệu dựa trên dữ liệu đã huấn luyện, sau đó tinh chỉnh mô
+                hình liên tục bằng các kỹ thuật finetuning định kỳ, RLHF, hoặc
+                tinh chỉnh mà không cần huấn luyện lại như Prompting (sẽ nói ở
+                phần sau) , ví dụ như ChatGPT có thể học từ các đoạn hội thoại
+                trước đó để điều chỉnh cách trả lời, hoặc Stable Diffusion có
+                thể điều chỉnh phong cách vẽ theo yêu cầu người dùng.
+              </p>
+            </section>
+
+            <!-- 2. Các loại hình -->
+            <section id="genai-types">
+              <h3>2. Các loại hình Generative AI và ứng dụng trong thực tế</h3>
+              <div class="row">
+                <div class="col-md-8">
+                  <p>
+                    Hiện nay có nhiều mô hình Generative AI (GenAI) phổ biến,
+                    mỗi mô hình được tối ưu hóa cho các tác vụ khác nhau như xử
+                    lý ngôn ngữ tự nhiên (NLP), tạo hình ảnh, tạo mã nguồn, âm
+                    nhạc, video.
+                  </p>
+                  <p>
+                    Các mô hình xử lý ngôn ngữ tự nhiên như GPT-4, Gemini hay
+                    Claude được ứng dụng rộng rãi trong việc tạo và xử lý văn
+                    bản, từ trả lời câu hỏi đến lập trình. Trong lĩnh vực tạo
+                    hình ảnh, DALL·E 3, Midjourney và Stable Diffusion mang đến
+                    khả năng biến mô tả văn bản thành hình ảnh nghệ thuật, trong
+                    khi các mô hình như GitHub Copilot và Code Llama hỗ trợ lập
+                    trình viên tạo mã nguồn một cách nhanh chóng và hiệu quả.
+                    Bên cạnh đó, những công nghệ như VALL-E và MusicGen đã mở ra
+                    khả năng tạo âm thanh, nhạc và giọng nói, và cuối cùng, các
+                    mô hình tạo video như Sora hay Runway Gen-2 đang dần khẳng
+                    định vị thế của mình trong ngành giải trí và sáng tạo nội
+                    dung.
+                  </p>
+                </div>
+
+                <div class="col-md-4">
+                  <img src="image/3.3.png" alt="NLP Models" class="img-fluid" />
+                  <p class="img-caption">Mô hình xử lý ngôn ngữ</p>
+                </div>
+
+                <!-- Thêm các ảnh khác tương tự -->
+              </div>
+            </section>
+
+            <!-- 3. Xu thế phát triển -->
+            <section id="genai-trends">
+              <h3>3. Quá trình phát triển và xu thế</h3>
+              <img src="image/3.5.png" alt="AI Timeline" class="content-img" />
+
+              <p>
+                Ban đầu, vào cuối năm 2022 đầu năm 2023, các mô hình được xây
+                dựng thông qua quá trình pretraining trên lượng dữ liệu khổng
+                lồ, sau đó được fine-tuning để tối ưu hóa cho các tác vụ như
+                hình ảnh, văn bản. Sau đó đến năm 2024,tiếp tục cơn sốt về các
+                mô hình tạo sinh video và sau đó là tạo sinh thế giới ảo( từ một
+                hình ảnh mà mô hình có thể biến nó thành một thế giới ảo) , ví
+                dụ như Google DeepMind từ một hình ảnh 2D mà biến nó thành một
+                game trò chơi…
+              </p>
+              <p>
+                Cuối năm 2024, tiếp tục là sự phát triển của các mô hình đa
+                phương thức (ở mức đơn giản) khi có thể kết hợp dữ liệu ảnh, văn
+                bản, âm thanh từ truy vấn. Đầu năm 2025 là sự phát triển của các
+                mô hình biết suy diễn, thay vì đưa ra câu trả lời theo kiểu suy
+                nghĩ nhanh ngay lập tức, mô hình sẽ chia nhỏ các bước xử lý, đến
+                mỗi bước sẽ kiểm tra lại nếu thấy hợp lý sẽ tiếp tục hoặc quay
+                lại bước trước. Điều đó giúp mô hình đưa ra kết quả đáng tin cậy
+                hơn mà đặc biệt là trong những ngữ cảnh mới. Mô hình biết suy
+                diễn rất phù hợp với AI Agent.
+              </p>
+              <p>
+                Xu thế phát triển mới của AI được các nhà nghiên cứu đề cập là
+                các mô hình đa phương thức ( phát triển cao hơn trước đây,
+                output có thể cho ra nhiều dạng), một mô hình tổng hợp. Ngoài ra
+                các vấn đề về đạo đức của AI cũng là đáng lo ngại, cho nên phát
+                triển AI có đạo đức cũng là xu thế mới.Ngoài ra phát triển các
+                mô hình tạo sinh chuyên biệt theo lĩnh vực ( y tế, tài chính,…)
+                cũng là xu thế. Mô hình có khả năng tạo sinh thế giới ảo cũng là
+                chủ để được các nhà nghiên cứu quan tâm.
+              </p>
+
+              <!-- Timeline content -->
+            </section>
+          </section>
+        </article>
+
+        <!-- Kết luận -->
+      </div>
+    </div>
+
+    <!-- Phần CSS thêm vào -->
+    <style>
+      .content-img {
+        max-width: 100%;
+        margin: 20px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .img-caption {
+        font-size: 0.9em;
+        color: #666;
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .float-right {
+        float: right;
+        margin-left: 20px;
+        max-width: 300px;
+      }
+    </style>
+  </body>
+</html>

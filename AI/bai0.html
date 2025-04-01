@@ -16,7 +16,6 @@
     />
     <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="../css/style.css" />
-
   </head>
   <body>
     <div class="main-wrapper">
@@ -35,16 +34,18 @@
             <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
             <ul class="dropdown-menu">
               <li><a href="index.html">Trí tuệ nhân tạo</a></li>
-              <li><a href="#">Công nghệ phần mềm</a></li>
-              <li><a href="#">Dữ liệu</a></li>
-              <li><a href="#">Vật lý và tự nhiên</a></li>
-              <li><a href="#">Điện & Điện tử</a></li>
+              <li><a href="../Software/index.html">Công nghệ phần mềm</a></li>
+              <li><a href="../Data/index.html">Dữ liệu</a></li>
+              <li><a href="../Vatly/index.html">Vật lý và tự nhiên</a></li>
+              <li><a href="../Dientu/index.html">Điện & Điện tử</a></li>
+              <li><a href="../Vienthong/index.html">Viễn thông & Mạng máy tính</a></li>
+              <li><a href="../Chinhtri/index.html">Chính trị</a></li>
             </ul>
           </li>
           <li>
             <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
             <ul class="dropdown-menu">
-              <li><a href="index.html">Trí tuệ nhân tạo</a></li>
+              <li><a href="#">Trí tuệ nhân tạo</a></li>
               <li><a href="#">Công nghệ phần mềm</a></li>
               <li><a href="#">Dữ liệu</a></li>
               <li><a href="#">Vật lý và tự nhiên</a></li>
@@ -75,20 +76,83 @@
           <h1>Kỹ Thuật Prompting Trong LLMs</h1>
           <p>Tìm hiểu chi tiết các kỹ thuật từ cơ bản đến nâng cao</p>
           <div class="post-meta">
-            Ngày đăng: 26/02/2025 | Chuyên mục: Trí tuệ nhân tạo - Mô hình ngôn ngữ lớn (LLMs)
+            Ngày đăng: 26/02/2025 | Chuyên mục: Trí tuệ nhân tạo - Mô hình ngôn
+            ngữ lớn (LLMs)
           </div>
         </header>
-        
+
         <article>
-            
+          <section id="prompt-engineering">
+            <h2>0. OverView Prompting Engineering</h2>
+
+            <!-- 1. Khái niệm -->
+            <section id="prompt-concept">
+              <h3>0.1. Khái niệm</h3>
+              <p>
+                Có thể hiểu đây là kỹ thuật đặt lệnh, tinh chỉnh lệnh hay ra
+                lệnh cho các mô hình GenAI. Vốn dĩ các mô hình GenAI được thiết
+                kế một cách linh hoạt mà không cố định như những mô hình AI
+                truyền thống, vì vậy chúng ta có thể linh hoạt điều chỉnh câu
+                lệnh đầu vào để câu trả lời đầu ra được tốt nhất có thể.
+              </p>
+            </section>
+
+            <!-- 2. Phân biệt -->
+            <section id="prompt-vs-finetune">
+              <h3>0.2. Phân biệt Prompting và FineTuning</h3>
+              <img
+                src="image/0.2.png"
+                alt="Finetune vs Prompt"
+                class="content-img"
+              />
+              <!-- Comparison table -->
+              <p>
+                Đây là hai khái niệm khá là dễ gây hiểu nhầm, bởi mục đích đều
+                là làm câu trả lời của mô hình trở nên tốt hơn, tuy nhiên về bản
+                chất lại khác nhau hoàn toàn.
+              </p>
+              <p>
+                Finetuning là quá trình huấn luyện lại mô hình dựa trên bộ dữ
+                liệu mới, và có cập nhật lại trọng số của mô hình, từ đó kết quả
+                đầu ra chắc chắn sẽ có thay đổi, thường là tốt hơn, với hầu hết
+                các mô hình ngôn ngữ lớn hiện nay ( LLMs) đều dựa trên kỹ thuật
+                RLHF - finetuning định kỳ dựa trên phản hồi của người dùng, dữ
+                liệu phản hồi của người dùng sẽ được các chuyên gia gán nhãn lại
+                và huấn luyện lại ( học tăng cường) để mô hình tốt hơn.
+              </p>
+              <p>
+                Vốn dĩ mô hình được thiết kế để trả lời, suy nghĩ một cách linh
+                hoạt, cho nên nó không biết được người dùng muốn nó trả lời, suy
+                nghĩ theo cách nào cả, vậy Prompting như một cách để người dùng
+                yêu cầu cụ thể cho mô hình để nó tinh chỉnh đầu ra( lớp phân
+                loại) phù hợp với yêu cầu của người dùng. Lúc đó mô hình sẽ
+                không thay đổi trọng số, chỉ là đưa ra lớp phân loại cuối phù
+                hợp với người dùng hơn thôi.
+              </p>
+              <p>
+                Một điều quan trọng nữa là mô hình chỉ ghi nhớ ngắn hạn về yêu
+                cầu đó trong khung chat của người dùng thôi, không áp dụng điều
+                này cho tất cả người dùng vì nó không huấn luyện lại, bởi nếu
+                huấn luyện lại thì có thể nó sẽ bị gán nhãn sai.
+              </p>
+            </section>
+          </section>
           <!-- 1. Zero-shot Prompting -->
           <section id="zero-shot">
             <h2>1. Zero-shot Prompting</h2>
             <p>
-              <strong>Định nghĩa:</strong> Đây là kỹ thuật đưa ra yêu cầu mà không cung cấp bất kỳ ví dụ mẫu nào. Mô hình sẽ dựa trên kiến thức đã được huấn luyện và hiểu biết từ prompt để thực hiện nhiệm vụ.
+              <strong>Định nghĩa:</strong> Đây là kỹ thuật đưa ra yêu cầu mà
+              không cung cấp bất kỳ ví dụ mẫu nào. Mô hình dựa trên kiến thức đã
+              học để thực hiện nhiệm vụ.
             </p>
-            <p><strong>Ưu điểm:</strong> Nhanh chóng, đơn giản và thích hợp cho các nhiệm vụ không quá phức tạp.</p>
-            <p><strong>Hạn chế:</strong> Đầu ra có thể không ổn định nếu prompt chưa đủ cụ thể.</p>
+            <p>
+              <strong>Ưu điểm:</strong> Nhanh chóng, đơn giản và thích hợp cho
+              các tác vụ không quá phức tạp.
+            </p>
+            <p>
+              <strong>Hạn chế:</strong> Đầu ra có thể không ổn định nếu prompt
+              chưa đủ cụ thể.
+            </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
 "Viết một đoạn văn giải thích về tác động của biến đổi khí hậu đến nông nghiệp."
@@ -99,10 +163,18 @@
           <section id="few-shot">
             <h2>2. Few-shot Prompting</h2>
             <p>
-              <strong>Định nghĩa:</strong> Bao gồm việc cung cấp một vài ví dụ mẫu cùng với prompt giúp mô hình hiểu được định dạng, phong cách hoặc cách thức trả lời mà bạn mong muốn.
+              <strong>Định nghĩa:</strong> Cung cấp từ 2 đến 5 ví dụ mẫu cùng
+              với prompt để mô hình hiểu định dạng, phong cách hoặc cách thức
+              trả lời mong muốn.
             </p>
-            <p><strong>Ưu điểm:</strong> Tăng tính cụ thể và hướng dẫn mô hình tốt hơn, tạo đầu ra sát yêu cầu.</p>
-            <p><strong>Hạn chế:</strong> Cần lựa chọn ví dụ mẫu phù hợp; quá nhiều ví dụ có thể làm vượt quá giới hạn context của mô hình.</p>
+            <p>
+              <strong>Ưu điểm:</strong> Tăng tính cụ thể và hướng dẫn mô hình
+              tốt hơn, tạo đầu ra sát yêu cầu.
+            </p>
+            <p>
+              <strong>Hạn chế:</strong> Cần lựa chọn ví dụ mẫu phù hợp; quá
+              nhiều ví dụ có thể làm vượt quá giới hạn context của mô hình.
+            </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
 "Dưới đây là một vài ví dụ về cách dịch tiếng Anh sang tiếng Việt:
@@ -118,10 +190,18 @@ Dịch câu sau: 'I love programming.'"
           <section id="prompt-chaining">
             <h2>3. Prompt Chaining</h2>
             <p>
-              <strong>Định nghĩa:</strong> Phương pháp chia nhiệm vụ phức tạp thành nhiều bước nhỏ, đầu ra của bước này là đầu vào của bước kế tiếp.
+              <strong>Định nghĩa:</strong> Phương pháp chia nhiệm vụ phức tạp
+              thành nhiều bước nhỏ, với đầu ra của bước này trở thành đầu vào
+              cho bước tiếp theo.
             </p>
-            <p><strong>Ưu điểm:</strong> Giúp xử lý các nhiệm vụ phức tạp theo từng bước logic, giảm rủi ro sai sót.</p>
-            <p><strong>Hạn chế:</strong> Cần xây dựng chuỗi prompt cẩn thận để đảm bảo tính liên tục và logic giữa các bước.</p>
+            <p>
+              <strong>Ưu điểm:</strong> Giúp xử lý các tác vụ phức tạp theo
+              trình tự logic, giảm rủi ro sai sót.
+            </p>
+            <p>
+              <strong>Hạn chế:</strong> Cần xây dựng chuỗi prompt cẩn thận để
+              đảm bảo tính liên tục và logic giữa các bước.
+            </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
 "Bước 1: Tóm tắt nội dung của bài báo dưới đây.
@@ -134,22 +214,30 @@ Bước 3: Dựa trên 3 điểm chính, viết một đoạn văn ngắn bình 
           <section id="chain-of-thought">
             <h2>4. Chain-of-thought Prompting</h2>
             <p>
-              <strong>Định nghĩa:</strong> Yêu cầu mô hình trình bày quá trình suy nghĩ, liệt kê các bước tư duy trước khi đưa ra kết quả cuối cùng.
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình trình bày chuỗi suy
+              nghĩ hoặc các bước tư duy trước khi đưa ra kết quả cuối cùng.
             </p>
-            <p><strong>Ưu điểm:</strong> Tăng tính minh bạch của quá trình ra quyết định và giúp giảm sai sót trong các bài toán logic phức tạp.</p>
-            <p><strong>Hạn chế:</strong> Đầu ra có thể dài dòng nếu không có chỉ dẫn về mức độ chi tiết cần thiết.</p>
+            <p>
+              <strong>Ưu điểm:</strong> Tăng tính minh bạch của quá trình ra
+              quyết định và giảm sai sót trong các bài toán logic phức tạp.
+            </p>
+            <p>
+              <strong>Hạn chế:</strong> Đầu ra có thể dài dòng nếu không có chỉ
+              dẫn về mức độ chi tiết cần thiết.
+            </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
-"Hãy giải bài toán sau và liệt kê từng bước suy nghĩ của bạn: 
-Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là bao nhiêu?"
+"Hãy giải bài toán sau và liệt kê từng bước suy nghĩ: 
+Nếu có 3 quả táo và mua thêm 5 quả, tổng số quả táo là bao nhiêu?"
             </pre>
           </section>
 
-          <!-- 5. Mã lập trình trong Prompt -->
+          <!-- 5. Mã Lập Trình Trong Prompt -->
           <section id="code-in-prompt">
             <h2>5. Mã Lập Trình Trong Prompt</h2>
             <p>
-              <strong>Định nghĩa:</strong> Yêu cầu mô hình tạo ra hoặc giải thích đoạn mã lập trình để thực hiện một nhiệm vụ cụ thể.
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình tạo ra hoặc giải
+              thích đoạn mã lập trình để thực hiện một nhiệm vụ cụ thể.
             </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
@@ -159,18 +247,20 @@ Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là b
 
           <!-- 6. React, Reflection & Self-Consistency -->
           <section id="react-reflection">
-            <h2>6. Các Kỹ Thuật: React, Reflection & Self-Consistency</h2>
+            <h2>6. React, Reflection & Self-Consistency</h2>
             <h3>React</h3>
             <p>
-              <strong>Định nghĩa:</strong> Yêu cầu mô hình “phản ứng” với thông tin đã được cung cấp, đưa ra nhận xét hoặc phân tích chi tiết.
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình “phản ứng” với thông
+              tin đã cung cấp, đưa ra nhận xét hoặc phân tích chi tiết.
             </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
-"Hãy phân tích đoạn văn sau và đưa ra phản ứng, nêu rõ những điểm mạnh và điểm yếu của nội dung."
+"Hãy phân tích đoạn văn sau và nêu ra những điểm mạnh, điểm yếu của nội dung."
             </pre>
             <h3>Reflection</h3>
             <p>
-              <strong>Định nghĩa:</strong> Cho phép mô hình tự đánh giá và cải thiện đầu ra của mình sau khi trả lời.
+              <strong>Định nghĩa:</strong> Cho phép mô hình tự đánh giá và cải
+              thiện đầu ra sau khi trả lời.
             </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
@@ -178,11 +268,13 @@ Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là b
             </pre>
             <h3>Self-Consistency</h3>
             <p>
-              <strong>Định nghĩa:</strong> Yêu cầu mô hình tạo ra nhiều phiên bản đầu ra cho cùng một prompt, sau đó lựa chọn kết quả tốt nhất dựa trên sự nhất quán.
+              <strong>Định nghĩa:</strong> Yêu cầu mô hình tạo ra nhiều phiên
+              bản đầu ra cho cùng một prompt, sau đó lựa chọn câu trả lời tốt
+              nhất dựa trên sự nhất quán.
             </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
-"Hãy tạo ra 3 phiên bản câu trả lời cho câu hỏi sau: 'Giải thích tác động của AI đối với ngành y tế.' Sau đó, chọn phiên bản mà bạn cho là tốt nhất và giải thích lý do."
+"Hãy tạo ra 3 phiên bản câu trả lời cho câu hỏi: 'Giải thích tác động của AI đối với ngành y tế.' Sau đó, chọn phiên bản tốt nhất và giải thích lý do."
             </pre>
           </section>
 
@@ -190,7 +282,9 @@ Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là b
           <section id="multi-modal">
             <h2>7. Prompt Đa Thể Thức</h2>
             <p>
-              <strong>Định nghĩa:</strong> Kết hợp nhiều loại dữ liệu như văn bản, hình ảnh, video, và âm thanh trong một prompt để khai thác các mô hình đa modal.
+              <strong>Định nghĩa:</strong> Kết hợp nhiều loại dữ liệu như văn
+              bản, hình ảnh, video và âm thanh trong một prompt để khai thác các
+              mô hình đa modal.
             </p>
             <p><strong>Ví dụ:</strong></p>
             <pre class="code-sample">
@@ -198,13 +292,13 @@ Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là b
             </pre>
           </section>
 
-          <!-- 8. Ứng dụng hỗ trợ học tập và giảng dạy -->
+          <!-- 8. Ứng Dụng Trong Học Tập Và Giảng Dạy -->
           <section id="education">
             <h2>8. Ứng Dụng Trong Học Tập Và Giảng Dạy</h2>
             <p>Sử dụng các kỹ thuật prompting để:</p>
             <ul>
               <li>Tạo dàn ý cho slides bài giảng.</li>
-              <li>Soạn các câu hỏi trắc nghiệm kèm đáp án.</li>
+              <li>Soạn câu hỏi trắc nghiệm kèm đáp án.</li>
               <li>Tạo tài liệu học tập tự động.</li>
             </ul>
           </section>
@@ -213,21 +307,49 @@ Nếu bạn có 3 quả táo và mua thêm 5 quả, tổng số quả táo là b
           <section id="conclusion">
             <h2>Tổng Kết</h2>
             <p>
-              Mỗi kỹ thuật prompting có những ưu và hạn chế riêng. Việc lựa chọn và kết hợp đúng các kỹ thuật – từ zero-shot, few-shot, prompt chaining, chain-of-thought đến các phương pháp nâng cao như React, Reflection, và Self-Consistency – sẽ giúp tối ưu hóa đầu ra từ LLMs. Điều này không chỉ nâng cao độ chính xác và mạch lạc của kết quả mà còn mở rộng khả năng ứng dụng trong nhiều lĩnh vực như tạo nội dung, lập trình, giảng dạy và sản xuất nội dung đa phương tiện.
+              Mỗi kỹ thuật prompting có những ưu và hạn chế riêng. Việc lựa chọn
+              và kết hợp đúng các kỹ thuật – từ Zero-shot, Few-shot, Prompt
+              Chaining, Chain-of-Thought đến các phương pháp nâng cao như React,
+              Reflection và Self-Consistency – sẽ giúp tối ưu hóa đầu ra từ các
+              mô hình ngôn ngữ lớn. Điều này không chỉ nâng cao độ chính xác và
+              mạch lạc của kết quả mà còn mở rộng khả năng ứng dụng trong nhiều
+              lĩnh vực như tạo nội dung, lập trình, giảng dạy và sản xuất nội
+              dung đa phương tiện.
             </p>
           </section>
         </article>
       </div>
     </div>
+    <style>
+      .content-img {
+        max-width: 100%;
+        margin: 20px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .img-caption {
+        font-size: 0.9em;
+        color: #666;
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .float-right {
+        float: right;
+        margin-left: 20px;
+        max-width: 300px;
+      }
+    </style>
 
     <!-- Bootstrap JS (tuỳ chọn) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
       // Xử lý menu toggle cho mobile
-      const menuToggle = document.querySelector('.menu-toggle');
-      const sidebar = document.querySelector('.sidebar');
-      menuToggle.addEventListener('click', () => {
-        sidebar.classList.toggle('active');
+      const menuToggle = document.querySelector(".menu-toggle");
+      const sidebar = document.querySelector(".sidebar");
+      menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
       });
     </script>
   </body>
