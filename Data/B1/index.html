@@ -62,11 +62,20 @@
     </aside>
 
     <!-- Nội dung chính -->
-    <div class="content-area" id="content-area">
+    <!-- <div class="content-area" id="content-area">
       <iframe src="blog.pdf" width="100%" height="800px" style="border: none;">
         Trình duyệt của bạn không hỗ trợ hiển thị PDF.
       </iframe>
-    </div>
+    </div> -->
+
+    <!-- Nội dung chính -->
+<div class="content-area" id="content-area">
+  <iframe class="pdf-viewer"
+          src="https://drive.google.com/file/d/1PI1LC-h0IVYkq5IPT8Vk6MncDa2_6fkz/preview"
+          width="100%" height="800px" allow="autoplay" allowfullscreen>
+  </iframe>
+</div>
+<!-- đoạn này là gọi đến tầng trình diênx của ggdriver để trình diễn file pdf thay vì trình diễn trực tiếp file pdf -->
   </div>
 
   <!-- Bootstrap JS -->
