@@ -63,7 +63,9 @@
 
     <!-- Nội dung chính -->
     <div class="content-area" id="content-area">
-      <!-- Nội dung blog sẽ được load từ blog.html -->
+      <iframe src="blog.pdf" width="100%" height="800px" style="border: none;">
+        Trình duyệt của bạn không hỗ trợ hiển thị PDF.
+      </iframe>
     </div>
   </div>
 
@@ -72,20 +74,11 @@
   <!-- Font Awesome JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
 
-  <!-- JS Tùy chỉnh -->
+  <!-- JS Toggle menu -->
   <script>
-    // Toggle menu (mobile)
     document.querySelector(".menu-toggle").addEventListener("click", () => {
       document.querySelector(".sidebar").classList.toggle("show");
     });
-
-    // Load nội dung blog.html (từ cùng thư mục)
-    fetch("content.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("content-area").innerHTML = data;
-      })
-      .catch(error => console.error("Không thể load nội dung blog:", error));
   </script>
 </body>
 </html>
