@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xây dựng Kho dữ liệu và hệ thống phân tích trực tuyến (OLAP)</title>
+  
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Favicon -->
+  <link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <!-- Nút menu toggle (mobile) -->
+    <div class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <img src="/img/avatar.jpg" alt="Ảnh đại diện" class="avatar" />
+      <h4>Ngọ Văn Trọng</h4>
+      <ul class="nav-links">
+        <li><a href="/index.html">Trang chủ</a></li>
+        <li>
+          <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="/AI/index.html">Trí tuệ nhân tạo</a></li>
+            <li><a href="/Software/index.html">Công nghệ phần mềm</a></li>
+            <li><a href="/Data/index.html">Dữ liệu</a></li>
+            <li><a href="/Vatly/index.html">Vật lý và tự nhiên</a></li>
+            <li><a href="/Dientu/index.html">Điện & Điện tử</a></li>
+            <li><a href="/Vienthong/index.html">Viễn thông & Mạng máy tính</a></li>
+            <li><a href="/Chinhtri/index.html">Chính trị</a></li>
+          </ul>
+        </li>
+        <li>
+          <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
+          <!-- <ul class="dropdown-menu">
+            <li><a href="#">Trí tuệ nhân tạo</a></li>
+            <li><a href="#">Công nghệ phần mềm</a></li>
+            <li><a href="#">Dữ liệu</a></li>
+            <li><a href="#">Vật lý và tự nhiên</a></li>
+            <li><a href="#">Điện & Điện tử</a></li>
+          </ul> -->
+        </li>
+        <li><a href="/news.html">Tin tức nổi bật</a></li>
+      </ul>
+
+      <!-- Social links -->
+      <div class="social-icons">
+        <a href="https://www.facebook.com/ngovantrong1308" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/in/trong-ngo-van-589793333/" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/TrongNgoVan" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </aside>
+    
+
+    <div class="content-area" id="content-area">
+      
+
+      <!-- Nội dung blog sẽ được load từ blog.html -->
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Font Awesome JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+
+  <!-- JS Tùy chỉnh -->
+  <script>
+    // Toggle menu (mobile)
+    document.querySelector(".menu-toggle").addEventListener("click", () => {
+      document.querySelector(".sidebar").classList.toggle("show");
+    });
+
+    // Load nội dung blog.html (từ cùng thư mục)
+    fetch("content.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("content-area").innerHTML = data;
+      })
+      .catch(error => console.error("Không thể load nội dung blog:", error));
+  </script>
+</body>
+</html>
