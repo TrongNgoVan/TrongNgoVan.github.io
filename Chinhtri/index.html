@@ -27,49 +27,10 @@
         <i class="fas fa-bars"></i>
       </div>
       <!-- Sidebar bên trái -->
-      <aside class="sidebar">
-        <img src="../img/avatar.jpg" alt="Ảnh đại diện" class="avatar" />
-        <h4>Ngọ Văn Trọng</h4>
-        <!-- Menu -->
-        <ul class="nav-links">
-          <li><a href="../index.html">Trang chủ</a></li>
-          <li>
-            <a>Chia sẻ của Trọng <i class="fas fa-caret-down"></i></a>
-            <ul class="dropdown-menu">
-              <li><a href="../AI/index.html">Trí tuệ nhân tạo</a></li>
-              <li><a href="../Software/index.html">Công nghệ phần mềm</a></li>
-              <li><a href="../Data/index.html">Khoa Học Dữ liệu</a></li>
-              <li><a href="../Vatly/index.html">Vật lý và tự nhiên</a></li>
-              <li><a href="../Dientu/index.html">Điện & Điện tử</a></li>
-              <li><a href="../Vienthong/index.html">Viễn thông & Mạng máy tính</a></li>
-              <li><a href="index.html">Chính trị</a></li>
-            </ul>
-          </li>
-          <li>
-            <a>Dự án của Trọng <i class="fas fa-caret-down"></i></a>
-            <!-- <ul class="dropdown-menu">
-              <li><a href="#">Trí tuệ nhân tạo</a></li>
-              <li><a href="#">Công nghệ phần mềm</a></li>
-              <li><a href="#">Dữ liệu</a></li>
-              <li><a href="#">Vật lý và tự nhiên</a></li>
-              <li><a href="#">Điện & Điện tử</a></li>
-            </ul> -->
-          </li>
-          <li><a href="../news.html">Tin tức nổi bật</a></li>
-        </ul>
-        <!-- Social icons -->
-        <div class="social-icons">
-          <a href="https://www.facebook.com/ngovantrong1308" title="Facebook">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/trong-ngo-van-589793333/" title="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://github.com/TrongNgoVan" title="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-      </aside>
+        <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+  <!-- Nội dung sẽ được load động vào đây -->
+</aside>
 
       <!-- Nút menu toggle hiển thị trên mobile -->
       <div class="menu-toggle">
@@ -132,6 +93,13 @@
       toggleBtn.addEventListener("click", function () {
         sidebar.classList.toggle("show");
       });
+
+      fetch("/sidebar.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("sidebar").innerHTML = data;
+  })
+  .catch(error => console.error("Không thể load sidebar:", error));
     </script>
   </body>
 </html>
