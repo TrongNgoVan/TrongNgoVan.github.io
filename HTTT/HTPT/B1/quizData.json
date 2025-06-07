@@ -1,0 +1,28 @@
+{
+    "questions": [
+        {
+            "id": 1,
+            "question": "CAP theorem trong hệ thống phân tán bao gồm những tính chất nào?",
+            "options": [
+                "Consistency, Accessibility, Performance",
+                "Consistency, Availability, Partition tolerance",
+                "Concurrency, Availability, Partition tolerance",
+                "Consistency, Accessibility, Persistence"
+            ],
+            "correct": 1,
+            "explanation": "CAP theorem (định lý CAP) bao gồm 3 tính chất: Consistency (tính nhất quán), Availability (tính sẵn sàng) và Partition tolerance (khả năng chịu phân mảnh). Định lý này chỉ ra rằng một hệ thống phân tán không thể đồng thời đảm bảo cả 3 tính chất này."
+        },
+        {
+            "id": 2,
+            "question": "Đặc điểm nào KHÔNG phải của hệ thống phân tán?",
+            "options": [
+                "Chia sẻ tài nguyên",
+                "Tính mở rộng",
+                "Xử lý tuần tự",
+                "Tính trong suốt"
+            ],
+            "correct": 2,
+            "explanation": "Xử lý tuần tự KHÔNG phải là đặc điểm của hệ thống phân tán. Ngược lại, hệ thống phân tán thường xử lý song song và phân tán để tận dụng tối đa tài nguyên của nhiều máy tính."
+        }
+    ]
+}

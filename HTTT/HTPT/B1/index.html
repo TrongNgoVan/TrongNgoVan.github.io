@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm Hệ thống phân tán</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            padding-bottom: 2rem;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .question-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+        .question-card:hover {
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .option {
+            display: block;
+            padding: 1rem;
+            margin: 0.7rem 0;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        .option.selected {
+            background: #007bff;
+            color: white;
+        }
+        .option.correct {
+            background: #198754 !important;
+            color: white !important;
+        }
+        .option.wrong {
+            background: #dc3545 !important;
+            color: white !important;
+        }
+        .stats {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .progress {
+            height: 20px;
+            margin: 1rem 0;
+            border-radius: 10px;
+            background-color: #e9ecef;
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.05);
+            border-radius: 4px;
+            display: none;
+            border-left: 4px solid #198754;
+        }
+        .show-explanation .explanation {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        .result-summary {
+            text-align: center;
+            padding: 2rem;
+            margin: 2rem 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        .timer-container {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 2px solid #dc3545;
+        }
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #dc3545;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container quiz-container">
+        <div class="stats">
+            <h1 class="mb-4">Trắc nghiệm Hệ thống phân tán</h1>
+            <div class="timer-container">
+                <h5>Thời gian còn lại</h5>
+                <div id="timer" class="timer">10:00</div>
+            </div>
+            <div class="row mt-4">
+                <div class="col">
+                    <h5>Tổng số câu</h5>
+                    <p id="total-questions" class="h4">0</p>
+                </div>
+                <div class="col">
+                    <h5>Đã trả lời</h5>
+                    <p id="answered" class="h4">0</p>
+                </div>
+                <div class="col">
+                    <h5>Điểm số</h5>
+                    <p id="score" class="h4">-</p>
+                </div>
+            </div>
+            <div class="progress">
+                <div id="progress-bar" class="progress-bar" style="width: 0%">0%</div>
+            </div>
+        </div>
+
+        <div id="result-summary" class="result-summary"></div>
+        <div id="quiz-content"></div>
+
+        <div class="text-center mt-4">
+            <button id="submit-btn" class="btn btn-primary btn-lg px-4 me-2">Nộp bài</button>
+            <button id="retry-btn" class="btn btn-secondary btn-lg px-4">Làm lại</button>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu câu hỏi
+        let quizData = [];
+
+// Thêm hàm loadQuizData trước hàm initQuiz
+async function loadQuizData() {
+    try {
+        const response = await fetch('quizData.json');
+        const data = await response.json();
+        quizData = data.questions;
+        initQuiz();
+    } catch (error) {
+        console.error('Lỗi khi tải dữ liệu:', error);
+        alert('Không thể tải dữ liệu câu hỏi. Vui lòng thử lại!');
+    }
+}
+        // Biến toàn cục
+        let currentAnswers = {};
+        let score = {
+            total: quizData.length,
+            answered: 0,
+            correct: 0,
+            submitted: false
+        };
+        let timeLeft = 60; // 10 phút
+        let timerInterval;
+
+        // Hàm khởi tạo
+        function initQuiz() {
+            score = {
+                total: quizData.length,
+                answered: 0,
+                correct: 0,
+                submitted: false
+            };
+            currentAnswers = {};
+            document.getElementById('result-summary').style.display = 'none';
+            document.getElementById('submit-btn').disabled = false;
+            renderQuestions();
+            updateStats();
+            startTimer();
+        }
+
+        // Hàm xử lý timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Hết thời gian làm bài!');
+                    showResults();
+                }
+                
+                // Cảnh báo khi còn 1 phút
+                if (timeLeft === 15) {
+                    alert('Còn 1 phút nữa hết giờ!');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Đổi màu khi còn ít thời gian
+            if (timeLeft <= 60) {
+                document.getElementById('timer').style.color = '#dc3545';
+            }
+        }
+        function renderQuestions() {
+            const container = document.getElementById('quiz-content');
+            container.innerHTML = quizData.map((q, index) => `
+                <div class="question-card" id="question-${q.id}">
+                    <h5>${index + 1}. ${q.question}</h5>
+                    <div class="options">
+                        ${q.options.map((opt, i) => `
+                            <div class="option" data-question="${q.id}" data-option="${i}">
+                                ${String.fromCharCode(65 + i)}. ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation">
+                        <strong>Giải thích:</strong> ${q.explanation}
+                    </div>
+                </div>
+            `).join('');
+
+            if (!score.submitted) {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.addEventListener('click', handleOptionClick);
+                });
+            }
+        }
+
+        function handleOptionClick(e) {
+            if (score.submitted) return;
+
+            const questionId = parseInt(e.target.dataset.question);
+            const optionIndex = parseInt(e.target.dataset.option);
+            const questionCard = e.target.closest('.question-card');
+            
+            questionCard.querySelectorAll('.option').forEach(opt => 
+                opt.classList.remove('selected'));
+            
+            e.target.classList.add('selected');
+            
+            if (!currentAnswers.hasOwnProperty(questionId)) {
+                score.answered++;
+            }
+            currentAnswers[questionId] = optionIndex;
+            
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('total-questions').textContent = score.total;
+            document.getElementById('answered').textContent = score.answered;
+            document.getElementById('score').textContent = 
+                score.submitted ? `${((score.correct / score.total) * 10).toFixed(1)}/10` : '-';
+            
+            const progress = (score.answered / score.total) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = `${progress}%`;
+            progressBar.textContent = `${Math.round(progress)}%`;
+        }
+
+        // Sửa lại hàm showResults
+        function showResults() {
+            score.submitted = true;
+            document.getElementById('submit-btn').disabled = true;
+            clearInterval(timerInterval);
+            // Calculate score
+            score.correct = Object.entries(currentAnswers).reduce((acc, [qId, ans]) => {
+                const question = quizData.find(q => q.id === parseInt(qId));
+                return acc + (ans === question.correct ? 1 : 0);
+            }, 0);
+
+            // Show summary
+            const scoreOutOf10 = (score.correct / score.total) * 10;
+            const summary = document.getElementById('result-summary');
+            summary.innerHTML = `
+                <h3>Kết quả của bạn</h3>
+                <h4>Số câu đúng: ${score.correct}/${score.total}</h4>
+                <h4>Điểm số: ${scoreOutOf10.toFixed(1)}/10</h4>
+            `;
+            summary.style.display = 'block';
+
+            // Show correct/wrong answers and explanations
+            quizData.forEach(q => {
+                const card = document.getElementById(`question-${q.id}`);
+                const userAnswer = currentAnswers[q.id];
+                
+                card.classList.add('show-explanation');
+                
+                card.querySelectorAll('.option').forEach((opt, index) => {
+                    if (index === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (index === userAnswer && userAnswer !== q.correct) {
+                        opt.classList.add('wrong');
+                    }
+                });
+            });
+
+            updateStats();
+
+          
+        }
+
+        // Event Listeners
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            if (score.answered < score.total) {
+                if (!confirm('Bạn chưa trả lời hết các câu hỏi. Vẫn muốn nộp bài?')) {
+                    return;
+                }
+            }
+            showResults();
+        });
+
+        document.getElementById('retry-btn').addEventListener('click', initQuiz);
+
+        // Khởi tạo quiz
+        loadQuizData();
+    </script>
+</body>
+</html>
