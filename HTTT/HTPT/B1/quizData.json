@@ -1,28 +1,304 @@
 {
-    "questions": [
-        {
-            "id": 1,
-            "question": "CAP theorem trong hệ thống phân tán bao gồm những tính chất nào?",
-            "options": [
-                "Consistency, Accessibility, Performance",
-                "Consistency, Availability, Partition tolerance",
-                "Concurrency, Availability, Partition tolerance",
-                "Consistency, Accessibility, Persistence"
-            ],
-            "correct": 1,
-            "explanation": "CAP theorem (định lý CAP) bao gồm 3 tính chất: Consistency (tính nhất quán), Availability (tính sẵn sàng) và Partition tolerance (khả năng chịu phân mảnh). Định lý này chỉ ra rằng một hệ thống phân tán không thể đồng thời đảm bảo cả 3 tính chất này."
-        },
-        {
-            "id": 2,
-            "question": "Đặc điểm nào KHÔNG phải của hệ thống phân tán?",
-            "options": [
-                "Chia sẻ tài nguyên",
-                "Tính mở rộng",
-                "Xử lý tuần tự",
-                "Tính trong suốt"
-            ],
-            "correct": 2,
-            "explanation": "Xử lý tuần tự KHÔNG phải là đặc điểm của hệ thống phân tán. Ngược lại, hệ thống phân tán thường xử lý song song và phân tán để tận dụng tối đa tài nguyên của nhiều máy tính."
-        }
-    ]
+  "questions": [
+    {
+      "id": 1,
+      "question": "Mục tiêu quan trọng nhất của hệ thống phân tán là gì?",
+      "options": [
+        "Che giấu sự phân tán của tài nguyên",
+        "Đảm bảo tính sẵn sàng của tài nguyên",
+        "Cho phép chia sẻ tài nguyên",
+        "Quy mô hệ thống"
+      ],
+      "correct": 1,
+      "explanation": "Mục tiêu quan trọng nhất là đảm bảo tính sẵn sàng của tài nguyên, giúp người dùng có thể truy cập và sử dụng tài nguyên một cách liền mạch."
+    },
+    {
+      "id": 2,
+      "question": "Hai thành tựu cơ bản cho phép chuyển từ hệ thống tập trung sang hệ thống phân tán là gì?",
+      "options": [
+        "Phát triển phần mềm và phần cứng",
+        "Phát triển bộ vi xử lý và mạng máy tính tốc độ cao",
+        "Phát triển CPU và RAM",
+        "Phát triển Internet và điện toán đám mây"
+      ],
+      "correct": 1,
+      "explanation": "Hai thành tựu cơ bản là sự phát triển mạnh mẽ bộ vi xử lý cho máy tính cá nhân và sự phát minh ra mạng máy tính tốc độ cao."
+    },
+    {
+      "id": 3,
+      "question": "Ba yếu tố quyết định tốc độ tính toán trong hệ thống phân tán là gì?",
+      "options": [
+        "CPU, RAM và ổ cứng",
+        "CPU, RAM và kênh truyền trên bo mạch chủ",
+        "CPU, Card đồ họa và RAM",
+        "CPU, Nguồn điện và RAM"
+      ],
+      "correct": 1,
+      "explanation": "Ba yếu tố quyết định tốc độ tính toán là Bộ vi xử lý trung tâm (CPU), Bộ nhớ (RAM), và Kênh truyền trên bo mạch chủ."
+    },
+    {
+      "id": 4,
+      "question": "Trong những trường hợp nào bắt buộc phải xây dựng hệ thống phân tán?",
+      "options": [
+        "Yêu cầu tính toán phân tán và khả năng chịu lỗi",
+        "Yêu cầu về hiệu năng và bảo mật",
+        "Yêu cầu về chi phí và thời gian",
+        "Yêu cầu về quản lý và bảo trì"
+      ],
+      "correct": 0,
+      "explanation": "Hệ thống phân tán bắt buộc được xây dựng khi có yêu cầu tính toán phân tán và yêu cầu khả năng chịu lỗi."
+    },
+    {
+      "id": 5,
+      "question": "Đặc điểm nào của giải thuật KHÔNG TẬP TRUNG là quan trọng nhất?",
+      "options": [
+        "Không máy tính nào có đầy đủ thông tin về trạng thái hệ thống",
+        "Các máy tính ra quyết định chỉ dựa trên thông tin cục bộ",
+        "Lỗi một máy không ảnh hưởng đến các máy khác",
+        "Không tồn tại đồng hồ chung cho toàn bộ hệ thống"
+      ],
+      "correct": 2,
+      "explanation": "Đặc điểm quan trọng nhất là lỗi xảy ra trên một máy sẽ không ảnh hưởng đến các máy khác và không làm hỏng giải thuật."
+    },
+    {
+      "id": 6,
+      "question": "Khó khăn lớn nhất khi triển khai hệ thống phân tán là gì?",
+      "options": [
+        "Chi phí xây dựng cao",
+        "Khó tích hợp các phần mềm khác nhau",
+        "Nhiều loại máy tính và thiết bị mạng khác nhau",
+        "Thời gian phát triển lâu"
+      ],
+      "correct": 1,
+      "explanation": "Khó khăn lớn nhất là việc tích hợp các phần mềm vì chúng được phát triển trên các ngôn ngữ lập trình khác nhau."
+    },
+    {
+      "id": 7,
+      "question": "Điểm khác biệt giữa điện toán đám mây và điện toán lưới là gì?",
+      "options": [
+        "Cách thức xử lý dữ liệu",
+        "Phương thức truy cập tài nguyên",
+        "Kiến trúc hệ thống",
+        "Công nghệ sử dụng"
+      ],
+      "correct": 1,
+      "explanation": "Điện toán đám mây không cho phép người dùng truy cập trực tiếp vào tài nguyên, trong khi điện toán lưới cho phép ảo hóa tài nguyên."
+    },
+    {
+      "id": 8,
+      "question": "Tính trong suốt về vị trí trong hệ thống phân tán đảm bảo điều gì?",
+      "options": [
+        "Người dùng không biết vị trí lưu trữ tài nguyên",
+        "Tài nguyên có thể di chuyển tự do",
+        "Dữ liệu được sao lưu nhiều nơi",
+        "Hệ thống hoạt động liên tục"
+      ],
+      "correct": 0,
+      "explanation": "Tính trong suốt về vị trí che giấu nơi đặt tài nguyên, người dùng không cần biết tài nguyên được lưu trữ ở đâu."
+    },
+    {
+      "id": 9,
+      "question": "Đặc điểm của hệ thống điện toán cụm là gì?",
+      "options": [
+        "Các máy tính khác nhau về phần cứng",
+        "Sử dụng nhiều hệ điều hành khác nhau",
+        "Các máy tính cùng HĐH kết nối mạng tốc độ cao",
+        "Không yêu cầu tính đồng nhất"
+      ],
+      "correct": 2,
+      "explanation": "Điện toán cụm yêu cầu các máy tính cá nhân được cài đặt cùng một loại HĐH và kết nối với nhau trong mạng tốc độ cao."
+    },
+    {
+      "id": 10,
+      "question": "Mục tiêu chính của hệ điều hành phân tán là gì?",
+      "options": [
+        "Tăng hiệu năng xử lý",
+        "Che giấu và quản lý tài nguyên phần cứng",
+        "Đảm bảo tính bảo mật",
+        "Tối ưu hóa mạng"
+      ],
+      "correct": 1,
+      "explanation": "Mục tiêu chính của HĐH phân tán là che giấu và quản lý các tài nguyên phần cứng để người dùng không cần quan tâm đến chi tiết triển khai."
+    },
+    {
+      "id": 11,
+      "question": "Trong đa xử lý đối xứng, điều gì được đảm bảo?",
+      "options": [
+        "Mỗi CPU có nhiệm vụ riêng",
+        "Bất kỳ CPU nào cũng có thể xử lý mọi tiến trình",
+        "CPU chính điều khiển các CPU khác",
+        "Các CPU hoạt động độc lập"
+      ],
+      "correct": 1,
+      "explanation": "Trong đa xử lý đối xứng, bộ xử lý nào cũng có thể chạy một loại tiến trình bất kỳ, giao tiếp thông qua bộ nhớ dùng chung."
+    },
+    {
+      "id": 12,
+      "question": "Tính mở của hệ thống phân tán thể hiện qua đặc điểm nào?",
+      "options": [
+        "Khả năng mở rộng không giới hạn",
+        "Cung cấp dịch vụ theo chuẩn",
+        "Tính linh hoạt cao",
+        "Khả năng tự động hóa"
+      ],
+      "correct": 1,
+      "explanation": "Tính mở thể hiện qua khả năng cung cấp các dịch vụ theo quy tắc chuẩn mô tả cú pháp và ngữ nghĩa của các dịch vụ."
+    },
+    {
+      "id": 13,
+      "question": "Tại sao khó mở rộng quy mô địa lý trong hệ thống phân tán?",
+      "options": [
+        "Chi phí cao",
+        "Vấn đề bảo mật",
+        "Sử dụng truyền thông đồng bộ",
+        "Khó khăn trong quản lý"
+      ],
+      "correct": 2,
+      "explanation": "Khó mở rộng quy mô địa lý do dựa trên phương pháp truyền thông đồng bộ, tiến trình máy khách bị phong tỏa trong thời gian chờ kết quả."
+    },
+    {
+      "id": 14,
+      "question": "Đặc điểm nào KHÔNG phải của hệ thống lan tỏa phân tán?",
+      "options": [
+        "Thông lượng không ổn định",
+        "Vị trí cố định",
+        "Tốc độ truyền dẫn thay đổi",
+        "Tính không ổn định về vị trí"
+      ],
+      "correct": 1,
+      "explanation": "Hệ thống lan tỏa phân tán có đặc điểm là thông lượng không ổn định và tính không ổn định về vị trí cũng như tốc độ truyền dẫn."
+    },
+    {
+      "id": 15,
+      "question": "Kiến trúc nào phù hợp nhất cho ứng dụng thời gian thực?",
+      "options": [
+        "Kiến trúc phân tầng",
+        "Kiến trúc đối tượng phân tán",
+        "Kiến trúc dựa trên sự kiện",
+        "Kiến trúc tập trung"
+      ],
+      "correct": 1,
+      "explanation": "Kiến trúc đối tượng phân tán có thời gian trễ thấp nên phù hợp với ứng dụng thời gian thực."
+    },
+    {
+      "id": 16,
+      "question": "Trong tính trong suốt, loại nào liên quan đến việc chia sẻ tài nguyên theo cách cộng tác?",
+      "options": [
+        "Trong suốt truy nhập",
+        "Trong suốt vị trí",
+        "Trong suốt tương tranh",
+        "Trong suốt nhân bản"
+      ],
+      "correct": 2,
+      "explanation": "Trong suốt tương tranh liên quan đến việc chia sẻ tài nguyên theo cách cộng tác và cung cấp cái nhìn nhất quán về tài nguyên."
+    },
+    {
+      "id": 17,
+      "question": "Đặc điểm nào của tính mở trong hệ thống phân tán là quan trọng nhất?",
+      "options": [
+        "Khả năng dễ dàng cấu hình",
+        "Tuân thủ chuẩn",
+        "Khả năng tương tác",
+        "Tính linh hoạt"
+      ],
+      "correct": 0,
+      "explanation": "Khả năng dễ dàng cấu hình hệ thống từ các thành phần khác nhau là đặc điểm quan trọng nhất của tính mở."
+    },
+    {
+      "id": 18,
+      "question": "Kỹ thuật nào KHÔNG được sử dụng để xử lý quy mô hệ thống?",
+      "options": [
+        "Che giấu trễ truyền thông",
+        "Phân tán",
+        "Nhân bản",
+        "Tập trung hóa"
+      ],
+      "correct": 3,
+      "explanation": "Tập trung hóa không phải là kỹ thuật xử lý quy mô hệ thống. Các kỹ thuật chính là che giấu trễ truyền thông, phân tán và nhân bản."
+    },
+    {
+      "id": 19,
+      "question": "Điểm yếu chính của kiến trúc phân tầng là gì?",
+      "options": [
+        "Khó bảo trì",
+        "Hiệu năng giảm",
+        "Không linh hoạt",
+        "Khó mở rộng"
+      ],
+      "correct": 1,
+      "explanation": "Điểm yếu chính của kiến trúc phân tầng là hiệu năng giảm, mặc dù nó có tính chính xác cao và dễ bảo trì."
+    },
+    {
+      "id": 20,
+      "question": "Đặc điểm nào không thuộc về hệ điều hành mạng?",
+      "options": [
+        "Liên kết lỏng",
+        "Dùng cho máy tính không thuần nhất",
+        "Liên kết chặt",
+        "Cung cấp dịch vụ truy cập từ xa"
+      ],
+      "correct": 2,
+      "explanation": "Liên kết chặt là đặc điểm của hệ điều hành phân tán, không phải hệ điều hành mạng."
+    },
+    {
+      "id": 21,
+      "question": "Tại sao nhân bản tài nguyên có thể giảm tính nhất quán của hệ thống?",
+      "options": [
+        "Tăng chi phí lưu trữ",
+        "Khó đồng bộ hóa dữ liệu",
+        "Tăng độ trễ mạng",
+        "Phức tạp trong quản lý"
+      ],
+      "correct": 1,
+      "explanation": "Nhân bản tài nguyên làm giảm tính nhất quán vì khó đồng bộ hóa dữ liệu giữa các bản sao."
+    },
+    {
+      "id": 22,
+      "question": "Vai trò chính của phần mềm trung gian trong hệ thống phân tán là gì?",
+      "options": [
+        "Tăng hiệu năng",
+        "Cung cấp tính trong suốt",
+        "Quản lý tài nguyên",
+        "Đảm bảo bảo mật"
+      ],
+      "correct": 1,
+      "explanation": "Phần mềm trung gian đóng vai trò chính trong việc cung cấp tính trong suốt cho hệ thống phân tán."
+    },
+    {
+      "id": 23,
+      "question": "Trong kiến trúc khách-chủ, tầng nào đảm nhiệm việc xử lý nghiệp vụ?",
+      "options": [
+        "Tầng giao diện người dùng",
+        "Tầng truy cập dữ liệu",
+        "Tầng trung gian",
+        "Tầng xử lý nghiệp vụ"
+      ],
+      "correct": 3,
+      "explanation": "Trong kiến trúc khách-chủ, tầng xử lý nghiệp vụ đảm nhiệm việc thực hiện các quy tắc nghiệp vụ của ứng dụng."
+    },
+    {
+      "id": 24,
+      "question": "Ưu điểm của kiến trúc không tập trung so với kiến trúc tập trung là gì?",
+      "options": [
+        "Dễ triển khai hơn",
+        "Chi phí thấp hơn",
+        "Khả năng dự phòng nóng và cân bằng tải",
+        "Dễ quản lý hơn"
+      ],
+      "correct": 2,
+      "explanation": "Kiến trúc không tập trung có ưu điểm là có khả năng dự phòng nóng và cân bằng tải tốt hơn so với kiến trúc tập trung."
+    },
+    {
+      "id": 25,
+      "question": "Trong hệ thống thông tin phân tán, yếu tố nào là quan trọng nhất?",
+      "options": [
+        "Tốc độ xử lý",
+        "Tính nhất quán dữ liệu",
+        "Khả năng mở rộng",
+        "Tính bảo mật"
+      ],
+      "correct": 1,
+      "explanation": "Trong hệ thống thông tin phân tán, tính nhất quán dữ liệu là yếu tố quan trọng nhất, đòi hỏi sự phối hợp xử lý giữa các máy chủ."
+    }
+  ]
 }

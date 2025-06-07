@@ -17,9 +17,7 @@
     <!-- Favicon -->
     <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="../css/style.css" />
-    <style>
-
-    </style>
+    <style></style>
   </head>
   <body>
     <div class="main-wrapper d-flex">
@@ -27,9 +25,9 @@
         <i class="fas fa-bars"></i>
       </div>
       <!-- Sidebar bên trái -->
-          <aside class="sidebar" id="sidebar">
-  <!-- Nội dung sẽ được load động vào đây -->
-</aside>
+      <aside class="sidebar" id="sidebar">
+        <!-- Nội dung sẽ được load động vào đây -->
+      </aside>
 
       <!-- Nút menu toggle hiển thị trên mobile -->
       <div class="menu-toggle">
@@ -37,7 +35,7 @@
       </div>
 
       <!-- Nội dung bên phải -->
-      <div class="content-area flex-grow-1" style="padding: 20px;">
+      <div class="content-area flex-grow-1" style="padding: 20px">
         <div class="container">
           <h1 class="mb-4">Tổng quan các bài viết về Công nghệ phần mềm</h1>
 
@@ -63,7 +61,9 @@
                     <small>Ngày đăng: 23/05/2024</small>
                   </div>
                   <p class="card-text">
-                    Trong lĩnh vực công nghệ phần mềm, việc phải am hiểu các kiến trúc lập trình phổ biến để phát triển ứng dụng linh hoạt là điều cần thiết...
+                    Trong lĩnh vực công nghệ phần mềm, việc phải am hiểu các
+                    kiến trúc lập trình phổ biến để phát triển ứng dụng linh
+                    hoạt là điều cần thiết...
                   </p>
                 </div>
               </div>
@@ -92,14 +92,16 @@
                     <small>Ngày đăng: 16/07/2024</small>
                   </div>
                   <p class="card-text">
-                    Trong bài viết này, chúng ta sẽ cùng tìm hiểu về quá trình tìm kiếm website của Google, từ việc nhập từ khóa/url của người dùng đến việc trả kết quả tìm kiếm.
+                    Trong bài viết này, chúng ta sẽ cùng tìm hiểu về quá trình
+                    tìm kiếm website của Google, từ việc nhập từ khóa/url của
+                    người dùng đến việc trả kết quả tìm kiếm.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-                    <div class="card mb-3">
+          <div class="card mb-3">
             <div class="row g-0 align-items-center">
               <!-- Cột chứa ảnh -->
               <div class="col-md-2 text-center">
@@ -114,24 +116,23 @@
                 <div class="card-body">
                   <h2 class="card-title h5">
                     <a href="B3/index.html" class="text-decoration-none">
-                      Tìm hiểu và cài đặt về Server Proxy - NginX Server - API Gateway.
+                      Tìm hiểu và cài đặt về Server Proxy - NginX Server - API
+                      Gateway.
                     </a>
                   </h2>
                   <div class="post-meta mb-2">
                     <small>Ngày đăng: 12/03/2025</small>
                   </div>
                   <p class="card-text">
-                    Trong bài viết này, chúng ta sẽ cùng tìm hiểu về Server Proxy, NginX Server và API Gateway. Đây là những thành phần quan trọng trong kiến trúc phần mềm hiện đại, giúp tối ưu hóa hiệu suất và bảo mật cho các ứng dụng web.
+                    Trong bài viết này, chúng ta sẽ cùng tìm hiểu về Server
+                    Proxy, NginX Server và API Gateway. Đây là những thành phần
+                    quan trọng trong kiến trúc phần mềm hiện đại, giúp tối ưu
+                    hóa hiệu suất và bảo mật cho các ứng dụng web.
                   </p>
                 </div>
               </div>
             </div>
           </div>
-
-    
-
-
-          
 
           <!-- Có thể thêm nhiều bài viết khác ở đây -->
         </div>
@@ -152,11 +153,11 @@
       });
 
       fetch("/sidebar.html")
-  .then(response => response.text())
-  .then(data => {
-    document.getElementById("sidebar").innerHTML = data;
-  })
-  .catch(error => console.error("Không thể load sidebar:", error));
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("sidebar").innerHTML = data;
+        })
+        .catch((error) => console.error("Không thể load sidebar:", error));
     </script>
   </body>
 </html>
