@@ -1,160 +1,537 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trắc nghiệm Hệ thống phân tán</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f0f2f5;
-            padding-bottom: 2rem;
-        }
-        .quiz-container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .question-card {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            margin: 1rem 0;
-            border-radius: 8px;
-            border: 1px solid #dee2e6;
-            transition: all 0.3s ease;
-        }
-        .question-card:hover {
-            box-shadow: 0 0 15px rgba(0,0,0,0.1);
-        }
-        .option {
-            display: block;
-            padding: 1rem;
-            margin: 0.7rem 0;
-            border: 1px solid #dee2e6;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .option:hover {
-            background: #e9ecef;
-            transform: translateX(5px);
-        }
-        .option.selected {
-            background: #007bff;
-            color: white;
-        }
-        .option.correct {
-            background: #198754 !important;
-            color: white !important;
-        }
-        .option.wrong {
-            background: #dc3545 !important;
-            color: white !important;
-        }
-        .stats {
-            text-align: center;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: #f8f9fa;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .progress {
-            height: 20px;
-            margin: 1rem 0;
-            border-radius: 10px;
-            background-color: #e9ecef;
-        }
-        .progress-bar {
-            transition: width 0.5s ease;
-            border-radius: 10px;
-        }
-        .explanation {
-            margin-top: 1rem;
-            padding: 1rem;
-            background: rgba(0,0,0,0.05);
-            border-radius: 4px;
-            display: none;
-            border-left: 4px solid #198754;
-        }
-        .show-explanation .explanation {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-        .result-summary {
-            text-align: center;
-            padding: 2rem;
-            margin: 2rem 0;
-            background: #f8f9fa;
-            border-radius: 8px;
-            display: none;
-            animation: slideIn 0.5s ease;
-        }
-        .timer-container {
-            background: #fff;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            border: 2px solid #dc3545;
-        }
-        .timer {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #dc3545;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideIn {
-            from { transform: translateY(-20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xây dựng Hệ thống phân tán</title>
+  
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --success-color: #10b981;
+      --success-light: #34d399;
+      --danger-color: #ef4444;
+      --warning-color: #f59e0b;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+      padding-top: 280px; /* Để tránh content bị che bởi fixed header */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header Stats - Fixed Position */
+    .stats-header {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--gray-200);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .quiz-title {
+      color: var(--gray-800);
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--gray-50);
+      border: 2px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-color);
+    }
+
+    .timer-card {
+      background: linear-gradient(135deg, var(--danger-color), #dc2626);
+      color: white;
+      border: none;
+    }
+
+    .timer-card::before {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-card .stat-label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .timer-card .stat-value {
+      color: white;
+      font-size: 2.5rem;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: var(--gray-200);
+      border-radius: 12px;
+      height: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+      border-radius: 12px;
+      transition: width 0.6s ease;
+      position: relative;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Quiz Content */
+    .quiz-content {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--gray-50);
+      border: 2px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+    }
+
+    .question-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+
+    .question-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Options */
+    .options-container {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      background: white;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option:hover {
+      border-color: var(--primary-color);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option.selected {
+      background: var(--primary-color);
+      border-color: var(--primary-dark);
+      color: white;
+      transform: translateX(4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .option.correct {
+      background: var(--success-color) !important;
+      border-color: #059669 !important;
+      color: white !important;
+      transform: translateX(4px);
+    }
+
+    .option.wrong {
+      background: var(--danger-color) !important;
+      border-color: #dc2626 !important;
+      color: white !important;
+      transform: translateX(4px);
+    }
+
+    .option.correct::before,
+    .option.wrong::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: success-shimmer 0.8s ease-out;
+    }
+
+    @keyframes success-shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Explanation */
+    .explanation {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+      border: 1px solid var(--success-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+      border-left: 4px solid var(--success-color);
+    }
+
+    .explanation.show {
+      display: block;
+      animation: slideDown 0.4s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .explanation-title {
+      font-weight: 600;
+      color: var(--success-color);
+      margin-bottom: 8px;
+    }
+
+    .explanation-text {
+      color: var(--gray-700);
+      line-height: 1.6;
+    }
+
+    /* Result Summary */
+    .result-summary {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid var(--warning-color);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 32px;
+      display: none;
+      animation: bounceIn 0.6s ease-out;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 16px;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .result-stat {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .result-stat-label {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .button-container {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .btn-custom {
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--gray-200);
+      color: var(--gray-700);
+      border: 2px solid var(--gray-300);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray-300);
+      transform: translateY(-2px);
+    }
+
+    .btn-custom:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+        padding-top: 320px; /* Tăng padding-top cho mobile */
+      }
+
+      .stats-header {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        padding: 20px;
+      }
+
+      .quiz-title {
+        font-size: 1.5rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .quiz-content {
+        padding: 20px;
+      }
+
+      .question-card {
+        padding: 20px;
+      }
+
+      .button-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-custom {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container quiz-container">
-        <div class="stats">
-            <h1 class="mb-4">Trắc nghiệm Hệ thống phân tán</h1>
-            <div class="timer-container">
-                <h5>Thời gian còn lại</h5>
-                <div id="timer" class="timer">10:00</div>
-            </div>
-            <div class="row mt-4">
-                <div class="col">
-                    <h5>Tổng số câu</h5>
-                    <p id="total-questions" class="h4">0</p>
-                </div>
-                <div class="col">
-                    <h5>Đã trả lời</h5>
-                    <p id="answered" class="h4">0</p>
-                </div>
-                <div class="col">
-                    <h5>Điểm số</h5>
-                    <p id="score" class="h4">-</p>
-                </div>
-            </div>
-            <div class="progress">
-                <div id="progress-bar" class="progress-bar" style="width: 0%">0%</div>
-            </div>
+  <div class="container">
+    <!-- Stats Header -->
+    <div class="stats-header">
+      <h1 class="quiz-title">
+        <i class="fas fa-network-wired"></i>
+        Trắc nghiệm Hệ thống phân tán
+      </h1>
+      
+      <div class="stats-grid">
+        <div class="stat-card timer-card">
+          <div class="stat-label">
+            <i class="fas fa-clock"></i>
+            Thời gian còn lại
+          </div>
+          <div id="timer" class="stat-value">10:00</div>
         </div>
-
-        <div id="result-summary" class="result-summary"></div>
-        <div id="quiz-content"></div>
-
-        <div class="text-center mt-4">
-            <button id="submit-btn" class="btn btn-primary btn-lg px-4 me-2">Nộp bài</button>
-            <button id="retry-btn" class="btn btn-secondary btn-lg px-4">Làm lại</button>
+        
+        <div class="stat-card">
+          <div class="stat-label">
+            <i class="fas fa-list"></i>
+            Tổng số câu
+          </div>
+          <div id="total-questions" class="stat-value">25</div>
         </div>
+        
+        <div class="stat-card">
+          <div class="stat-label">
+            <i class="fas fa-check-circle"></i>
+            Đã trả lời
+          </div>
+          <div id="answered" class="stat-value">0</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-label">
+            <i class="fas fa-star"></i>
+            Điểm số
+          </div>
+          <div id="score" class="stat-value">-</div>
+        </div>
+      </div>
+      
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+      </div>
     </div>
 
-    <script>
-        // Dữ liệu câu hỏi
-        let quizData = [];
+    <!-- Quiz Content -->
+    <div class="quiz-content">
+      <div id="result-summary" class="result-summary"></div>
+      <div id="quiz-content"></div>
+
+      <div class="button-container">
+        <button id="submit-btn" class="btn-custom btn-primary">
+          <i class="fas fa-paper-plane"></i>
+          Nộp bài
+        </button>
+        <button id="retry-btn" class="btn-custom btn-secondary">
+          <i class="fas fa-redo"></i>
+          Làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Sample quiz data
+    let quizData = [];
 
 // Thêm hàm loadQuizData trước hàm initQuiz
 async function loadQuizData() {
@@ -168,180 +545,205 @@ async function loadQuizData() {
         alert('Không thể tải dữ liệu câu hỏi. Vui lòng thử lại!');
     }
 }
-        // Biến toàn cục
-        let currentAnswers = {};
-        let score = {
-            total: quizData.length,
-            answered: 0,
-            correct: 0,
-            submitted: false
-        };
-        let timeLeft = 60; // 10 phút
-        let timerInterval;
+    // Global variables
+    let currentAnswers = {};
+    let score = {
+      total: quizData.length,
+      answered: 0,
+      correct: 0,
+      submitted: false
+    };
+    let timeLeft = 600; // 10 minutes
+    let timerInterval;
 
-        // Hàm khởi tạo
-        function initQuiz() {
-            score = {
-                total: quizData.length,
-                answered: 0,
-                correct: 0,
-                submitted: false
-            };
-            currentAnswers = {};
-            document.getElementById('result-summary').style.display = 'none';
-            document.getElementById('submit-btn').disabled = false;
-            renderQuestions();
-            updateStats();
-            startTimer();
+    // Initialize quiz
+    function initQuiz() {
+      score = {
+        total: quizData.length,
+        answered: 0,
+        correct: 0,
+        submitted: false
+      };
+      currentAnswers = {};
+      document.getElementById('result-summary').style.display = 'none';
+      document.getElementById('submit-btn').disabled = false;
+      renderQuestions();
+      updateStats();
+      startTimer();
+    }
+
+    // Timer functions
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 600; // 10 minutes
+      updateTimerDisplay();
+      
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Hết thời gian làm bài!');
+          showResults();
         }
-
-        // Hàm xử lý timer
-        function startTimer() {
-            clearInterval(timerInterval);
-            timeLeft = 60;
-            updateTimerDisplay();
-            
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                updateTimerDisplay();
-                
-                if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    alert('Hết thời gian làm bài!');
-                    showResults();
-                }
-                
-                // Cảnh báo khi còn 1 phút
-                if (timeLeft === 15) {
-                    alert('Còn 1 phút nữa hết giờ!');
-                }
-            }, 1000);
+        
+        if (timeLeft === 60) {
+          alert('Còn 1 phút nữa hết giờ!');
         }
+      }, 1000);
+    }
 
-        function updateTimerDisplay() {
-            const minutes = Math.floor(timeLeft / 60);
-            const seconds = timeLeft % 60;
-            document.getElementById('timer').textContent = 
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            
-            // Đổi màu khi còn ít thời gian
-            if (timeLeft <= 60) {
-                document.getElementById('timer').style.color = '#dc3545';
-            }
-        }
-        function renderQuestions() {
-            const container = document.getElementById('quiz-content');
-            container.innerHTML = quizData.map((q, index) => `
-                <div class="question-card" id="question-${q.id}">
-                    <h5>${index + 1}. ${q.question}</h5>
-                    <div class="options">
-                        ${q.options.map((opt, i) => `
-                            <div class="option" data-question="${q.id}" data-option="${i}">
-                                ${String.fromCharCode(65 + i)}. ${opt}
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div class="explanation">
-                        <strong>Giải thích:</strong> ${q.explanation}
-                    </div>
-                </div>
-            `).join('');
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timer').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
 
-            if (!score.submitted) {
-                document.querySelectorAll('.option').forEach(opt => {
-                    opt.addEventListener('click', handleOptionClick);
-                });
-            }
-        }
+    function renderQuestions() {
+      const container = document.getElementById('quiz-content');
+      container.innerHTML = quizData.map((q, index) => `
+        <div class="question-card" id="question-${q.id}">
+          <h3 class="question-title">${index + 1}. ${q.question}</h3>
+          <div class="options-container">
+            ${q.options.map((opt, i) => `
+              <div class="option" data-question="${q.id}" data-option="${i}">
+                <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+              </div>
+            `).join('')}
+          </div>
+          <div class="explanation" id="explanation-${q.id}">
+            <div class="explanation-title">
+              <i class="fas fa-lightbulb"></i>
+              Giải thích:
+            </div>
+            <div class="explanation-text">${q.explanation}</div>
+          </div>
+        </div>
+      `).join('');
 
-        function handleOptionClick(e) {
-            if (score.submitted) return;
-
-            const questionId = parseInt(e.target.dataset.question);
-            const optionIndex = parseInt(e.target.dataset.option);
-            const questionCard = e.target.closest('.question-card');
-            
-            questionCard.querySelectorAll('.option').forEach(opt => 
-                opt.classList.remove('selected'));
-            
-            e.target.classList.add('selected');
-            
-            if (!currentAnswers.hasOwnProperty(questionId)) {
-                score.answered++;
-            }
-            currentAnswers[questionId] = optionIndex;
-            
-            updateStats();
-        }
-
-        function updateStats() {
-            document.getElementById('total-questions').textContent = score.total;
-            document.getElementById('answered').textContent = score.answered;
-            document.getElementById('score').textContent = 
-                score.submitted ? `${((score.correct / score.total) * 10).toFixed(1)}/10` : '-';
-            
-            const progress = (score.answered / score.total) * 100;
-            const progressBar = document.getElementById('progress-bar');
-            progressBar.style.width = `${progress}%`;
-            progressBar.textContent = `${Math.round(progress)}%`;
-        }
-
-        // Sửa lại hàm showResults
-        function showResults() {
-            score.submitted = true;
-            document.getElementById('submit-btn').disabled = true;
-            clearInterval(timerInterval);
-            // Calculate score
-            score.correct = Object.entries(currentAnswers).reduce((acc, [qId, ans]) => {
-                const question = quizData.find(q => q.id === parseInt(qId));
-                return acc + (ans === question.correct ? 1 : 0);
-            }, 0);
-
-            // Show summary
-            const scoreOutOf10 = (score.correct / score.total) * 10;
-            const summary = document.getElementById('result-summary');
-            summary.innerHTML = `
-                <h3>Kết quả của bạn</h3>
-                <h4>Số câu đúng: ${score.correct}/${score.total}</h4>
-                <h4>Điểm số: ${scoreOutOf10.toFixed(1)}/10</h4>
-            `;
-            summary.style.display = 'block';
-
-            // Show correct/wrong answers and explanations
-            quizData.forEach(q => {
-                const card = document.getElementById(`question-${q.id}`);
-                const userAnswer = currentAnswers[q.id];
-                
-                card.classList.add('show-explanation');
-                
-                card.querySelectorAll('.option').forEach((opt, index) => {
-                    if (index === q.correct) {
-                        opt.classList.add('correct');
-                    } else if (index === userAnswer && userAnswer !== q.correct) {
-                        opt.classList.add('wrong');
-                    }
-                });
-            });
-
-            updateStats();
-
-          
-        }
-
-        // Event Listeners
-        document.getElementById('submit-btn').addEventListener('click', () => {
-            if (score.answered < score.total) {
-                if (!confirm('Bạn chưa trả lời hết các câu hỏi. Vẫn muốn nộp bài?')) {
-                    return;
-                }
-            }
-            showResults();
+      if (!score.submitted) {
+        document.querySelectorAll('.option').forEach(opt => {
+          opt.addEventListener('click', handleOptionClick);
         });
+      }
+    }
 
-        document.getElementById('retry-btn').addEventListener('click', initQuiz);
+    function handleOptionClick(e) {
+      if (score.submitted) return;
 
-        // Khởi tạo quiz
-        loadQuizData();
-    </script>
+      const questionId = parseInt(e.target.dataset.question);
+      const optionIndex = parseInt(e.target.dataset.option);
+      const questionCard = e.target.closest('.question-card');
+      
+      questionCard.querySelectorAll('.option').forEach(opt => 
+        opt.classList.remove('selected'));
+      
+      e.target.classList.add('selected');
+      
+      if (!currentAnswers.hasOwnProperty(questionId)) {
+        score.answered++;
+      }
+      currentAnswers[questionId] = optionIndex;
+      
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('total-questions').textContent = score.total;
+      document.getElementById('answered').textContent = score.answered;
+      document.getElementById('score').textContent = 
+        score.submitted ? `${((score.correct / score.total) * 10).toFixed(1)}/10` : '-';
+      
+      const progress = (score.answered / score.total) * 100;
+      const progressBar = document.getElementById('progress-bar');
+      progressBar.style.width = `${progress}%`;
+    }
+
+    function showResults() {
+      score.submitted = true;
+      document.getElementById('submit-btn').disabled = true;
+      clearInterval(timerInterval);
+      
+      // Calculate score
+      score.correct = Object.entries(currentAnswers).reduce((acc, [qId, ans]) => {
+        const question = quizData.find(q => q.id === parseInt(qId));
+        return acc + (ans === question.correct ? 1 : 0);
+      }, 0);
+
+      // Show summary
+      const scoreOutOf10 = (score.correct / score.total) * 10;
+      const percentage = (score.correct / score.total) * 100;
+      const summary = document.getElementById('result-summary');
+      
+      let performance = '';
+      if (percentage >= 80) performance = 'Xuất sắc! 🎉';
+      else if (percentage >= 60) performance = 'Tốt! 👍';
+      else if (percentage >= 40) performance = 'Khá 👌';
+      else performance = 'Cần cố gắng thêm! 💪';
+      
+      summary.innerHTML = `
+        <h2 class="result-title">
+          <i class="fas fa-trophy"></i>
+          Kết quả của bạn
+        </h2>
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="result-stat-value">${score.correct}/${score.total}</div>
+            <div class="result-stat-label">Số câu đúng</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-value">${scoreOutOf10.toFixed(1)}/10</div>
+            <div class="result-stat-label">Điểm số</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-value">${percentage.toFixed(0)}%</div>
+            <div class="result-stat-label">Tỷ lệ đúng</div>
+          </div>
+        </div>
+        <h3 style="margin-top: 20px; color: var(--primary-color);">${performance}</h3>
+      `;
+      summary.style.display = 'block';
+
+      // Show correct/wrong answers and explanations
+      quizData.forEach(q => {
+        const card = document.getElementById(`question-${q.id}`);
+        const explanation = document.getElementById(`explanation-${q.id}`);
+        const userAnswer = currentAnswers[q.id];
+        
+        explanation.classList.add('show');
+        
+        card.querySelectorAll('.option').forEach((opt, index) => {
+          if (index === q.correct) {
+            opt.classList.add('correct');
+          } else if (index === userAnswer && userAnswer !== q.correct) {
+            opt.classList.add('wrong');
+          }
+        });
+      });
+
+      updateStats();
+    }
+
+    // Event Listeners
+    document.getElementById('submit-btn').addEventListener('click', () => {
+      if (score.answered < score.total) {
+        if (!confirm('Bạn chưa trả lời hết các câu hỏi. Vẫn muốn nộp bài?')) {
+          return;
+        }
+      }
+      showResults();
+    });
+
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      if (confirm('Bạn có chắc muốn làm lại bài trắc nghiệm?')) {
+        initQuiz();
+      }
+    });
+
+    // Initialize quiz on page load
+      loadQuizData();
+  </script>
 </body>
 </html>
