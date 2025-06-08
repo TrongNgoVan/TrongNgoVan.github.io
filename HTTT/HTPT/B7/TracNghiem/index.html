@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1 - Tổng quan về Hệ thống phân tán</title>
+  <link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="main-container">
+    <!-- Left Panel (1/3) -->
+    <div class="left-panel">
+      <div class="quiz-header">
+        <h1 class="quiz-title">
+          <i class="fas fa-network-wired"></i>
+          Hệ thống phân tán
+        </h1>
+      </div>
+      
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <div class="stat-card timer-card">
+          <div class="stat-label">
+            <i class="fas fa-clock"></i>
+            Thời gian còn lại
+          </div>
+          <div id="timer" class="stat-value">10:00</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-label">
+            <i class="fas fa-list"></i>
+            Tổng số câu
+          </div>
+          <div id="total-questions" class="stat-value">25</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-label">
+            <i class="fas fa-check-circle"></i>
+            Đã trả lời
+          </div>
+          <div id="answered" class="stat-value">0</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-label">
+            <i class="fas fa-star"></i>
+            Điểm số
+          </div>
+          <div id="score" class="stat-value">-</div>
+        </div>
+      </div>
+
+      <!-- Question Grid -->
+      <div class="question-grid">
+        <div class="grid-title">
+          <i class="fas fa-th-large"></i>
+          Danh sách câu hỏi
+        </div>
+        <div id="questions-grid" class="questions-grid"></div>
+      </div>
+
+      <!-- Result Summary -->
+      <div id="result-summary" class="result-summary">
+        <h2 class="result-title">
+          <i class="fas fa-trophy"></i>
+          Kết quả của bạn
+        </h2>
+        <div id="result-content" class="result-stats"></div>
+      </div>
+    </div>
+
+    <!-- Right Panel (2/3) -->
+    <div class="right-panel">
+      <div class="quiz-content">
+        <div id="quiz-content"></div>
+
+        <div class="button-container">
+          <button id="submit-btn" class="btn-custom btn-primary">
+            <i class="fas fa-paper-plane"></i>
+            Nộp bài
+          </button>
+          <button id="retry-btn" class="btn-custom btn-secondary">
+            <i class="fas fa-redo"></i>
+            Làm lại
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Sample quiz data - thay thế bằng dữ liệu thực từ quizData.json
+     let quizData = [];
+
+// Thêm hàm loadQuizData trước hàm initQuiz
+async function loadQuizData() {
+    try {
+        const response = await fetch('quizData.json');
+        const data = await response.json();
+        quizData = data.questions;
+        initQuiz();
+    } catch (error) {
+        console.error('Lỗi khi tải dữ liệu:', error);
+        alert('Không thể tải dữ liệu câu hỏi. Vui lòng thử lại!');
+    }
+}
+
+    // Global variables
+    let currentAnswers = {};
+    let currentQuestionIndex = 0;
+    let score = {
+      total: quizData.length,
+      answered: 0,
+      correct: 0,
+      submitted: false
+    };
+    let timeLeft = 600; // 10 minutes
+    let timerInterval;
+
+    // Initialize quiz
+    function initQuiz() {
+      score = {
+        total: quizData.length,
+        answered: 0,
+        correct: 0,
+        submitted: false
+      };
+      currentAnswers = {};
+      currentQuestionIndex = 0;
+      document.getElementById('result-summary').style.display = 'none';
+      document.getElementById('submit-btn').disabled = false;
+      
+      renderQuestionGrid();
+      renderCurrentQuestion();
+      updateStats();
+      startTimer();
+    }
+
+    // Render question grid
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questions-grid');
+      grid.innerHTML = quizData.map((q, index) => `
+        <div class="question-number ${index === currentQuestionIndex ? 'current' : ''}" 
+             data-question-index="${index}" 
+             id="grid-${q.id}">
+          ${index + 1}
+        </div>
+      `).join('');
+
+      // Add click event to question numbers
+      document.querySelectorAll('.question-number').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const questionIndex = parseInt(e.target.dataset.questionIndex);
+          goToQuestion(questionIndex);
+        });
+      });
+    }
+
+    // Go to specific question
+    function goToQuestion(index) {
+      currentQuestionIndex = index;
+      renderCurrentQuestion();
+      updateQuestionGrid();
+    }
+
+    // Update question grid status
+    function updateQuestionGrid() {
+      document.querySelectorAll('.question-number').forEach((btn, index) => {
+        btn.classList.remove('current', 'answered', 'correct', 'wrong');
+        
+        if (index === currentQuestionIndex) {
+          btn.classList.add('current');
+        }
+        
+        const questionId = quizData[index].id;
+        if (currentAnswers.hasOwnProperty(questionId)) {
+          btn.classList.add('answered');
+        }
+        
+        if (score.submitted) {
+          const userAnswer = currentAnswers[questionId];
+          const correctAnswer = quizData[index].correct;
+          if (userAnswer === correctAnswer) {
+            btn.classList.add('correct');
+          } else if (userAnswer !== undefined) {
+            btn.classList.add('wrong');
+          }
+        }
+      });
+    }
+
+    // Render current question
+    function renderCurrentQuestion() {
+      const q = quizData[currentQuestionIndex];
+      const container = document.getElementById('quiz-content');
+      
+      container.innerHTML = `
+        <div class="question-card" id="question-${q.id}">
+          <h3 class="question-title">${currentQuestionIndex + 1}. ${q.question}</h3>
+          <div class="options-container">
+            ${q.options.map((opt, i) => `
+              <div class="option ${currentAnswers[q.id] === i ? 'selected' : ''}" 
+                   data-question="${q.id}" data-option="${i}">
+                <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+              </div>
+            `).join('')}
+          </div>
+          <div class="explanation ${score.submitted ? 'show' : ''}" id="explanation-${q.id}">
+            <div class="explanation-title">
+              <i class="fas fa-lightbulb"></i>
+              Giải thích:
+            </div>
+            <div class="explanation-text">${q.explanation}</div>
+          </div>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+          <button id="prev-btn" class="btn-custom btn-secondary" ${currentQuestionIndex === 0 ? 'disabled' : ''}>
+            <i class="fas fa-chevron-left"></i>
+            Câu trước
+          </button>
+          <span style="display: flex; align-items: center; color: #64748b; font-weight: 600;">
+            Câu ${currentQuestionIndex + 1} / ${quizData.length}
+          </span>
+          <button id="next-btn" class="btn-custom btn-secondary" ${currentQuestionIndex === quizData.length - 1 ? 'disabled' : ''}>
+            Câu tiếp
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      `;
+
+      // Add event listeners
+      if (!score.submitted) {
+        document.querySelectorAll('.option').forEach(opt => {
+          opt.addEventListener('click', handleOptionClick);
+        });
+      } else {
+        // Show correct/wrong answers
+        const userAnswer = currentAnswers[q.id];
+        document.querySelectorAll('.option').forEach((opt, index) => {
+          if (index === q.correct) {
+            opt.classList.add('correct');
+          } else if (index === userAnswer && userAnswer !== q.correct) {
+            opt.classList.add('wrong');
+          }
+        });
+      }
+
+      // Navigation buttons
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (currentQuestionIndex > 0) {
+            goToQuestion(currentQuestionIndex - 1);
+          }
+        });
+      }
+      
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (currentQuestionIndex < quizData.length - 1) {
+            goToQuestion(currentQuestionIndex + 1);
+          }
+        });
+      }
+    }
+
+    // Handle option click
+    function handleOptionClick(e) {
+      if (score.submitted) return;
+
+      const questionId = parseInt(e.target.dataset.question);
+      const optionIndex = parseInt(e.target.dataset.option);
+      
+      // Remove selected class from all options
+      e.target.closest('.options-container').querySelectorAll('.option').forEach(opt => 
+        opt.classList.remove('selected'));
+      
+      // Add selected class to clicked option
+      e.target.classList.add('selected');
+      
+      // Update answer
+      if (!currentAnswers.hasOwnProperty(questionId)) {
+        score.answered++;
+      }
+      currentAnswers[questionId] = optionIndex;
+      
+      updateStats();
+      updateQuestionGrid();
+    }
+
+    // Timer functions
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 600; // 10 minutes
+      updateTimerDisplay();
+      
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Hết thời gian làm bài!');
+          showResults();
+        }
+        
+        if (timeLeft === 60) {
+          alert('Còn 1 phút nữa hết giờ!');
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timer').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    // Update stats
+    function updateStats() {
+      document.getElementById('total-questions').textContent = score.total;
+      document.getElementById('answered').textContent = score.answered;
+      document.getElementById('score').textContent = 
+        score.submitted ? `${((score.correct / score.total) * 10).toFixed(1)}/10` : '-';
+    }
+
+    // Show results
+    function showResults() {
+      score.submitted = true;
+      document.getElementById('submit-btn').disabled = true;
+      clearInterval(timerInterval);
+      
+      // Calculate score
+      score.correct = Object.entries(currentAnswers).reduce((acc, [qId, ans]) => {
+        const question = quizData.find(q => q.id === parseInt(qId));
+        return acc + (ans === question.correct ? 1 : 0);
+      }, 0);
+
+      // Show summary
+      const scoreOutOf10 = (score.correct / score.total) * 10;
+      const percentage = (score.correct / score.total) * 100;
+      
+      let performance = '';
+      if (percentage >= 80) performance = 'Xuất sắc! 🎉';
+      else if (percentage >= 60) performance = 'Tốt! 👍';
+      else if (percentage >= 40) performance = 'Khá 👌';
+      else performance = 'Cần cố gắng thêm! 💪';
+      
+      document.getElementById('result-content').innerHTML = `
+        <div class="result-stat">
+          <div class="result-stat-value">${score.correct}/${score.total}</div>
+          <div class="result-stat-label">Số câu đúng</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value">${scoreOutOf10.toFixed(1)}/10</div>
+          <div class="result-stat-label">Điểm số</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-value">${percentage.toFixed(0)}%</div>
+          <div class="result-stat-label">Tỷ lệ đúng</div>
+        </div>
+        <div style="text-align: center; margin-top: 1rem; color: var(--primary-color); font-weight: 600;">
+          ${performance}
+        </div>
+      `;
+      
+      document.getElementById('result-summary').style.display = 'block';
+      
+      // Update current question display
+      renderCurrentQuestion();
+      updateStats();
+      updateQuestionGrid();
+    }
+
+    // Event Listeners
+    document.getElementById('submit-btn').addEventListener('click', () => {
+      if (score.answered < score.total) {
+        if (!confirm('Bạn chưa trả lời hết các câu hỏi. Vẫn muốn nộp bài?')) {
+          return;
+        }
+      }
+      showResults();
+    });
+
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      if (confirm('Bạn có chắc muốn làm lại bài trắc nghiệm?')) {
+        initQuiz();
+      }
+    });
+
+    // Initialize quiz on page load
+    loadQuizData();
+  </script>
+</body>
+</html>
