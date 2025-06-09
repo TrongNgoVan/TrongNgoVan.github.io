@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bình dân học vụ số và nghị quyết 57-NQ-TW!</title>
+    <!-- Bootstrap 5 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Favicon (nếu cần) -->
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <div class="main-wrapper">
+      <!-- Nút menu toggle (mobile) -->
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <!-- Sidebar bên trái -->
+    <aside class="sidebar" id="sidebar">
+  <!-- Nội dung sẽ được load động vào đây -->
+</aside>
+
+      <!-- Nội dung bên phải -->
+      <div class="content-area">
+        <!-- Bài viết Blog -->
+        <div class="blog-post">
+          <h2>Tổng quan về hệ thống phân tán</h2>
+          <div class="post-meta">
+            Ngày đăng: 03/06/2025 | Chuyên mục: Khoa học Công nghệ, Hệ thống phân tán
+          </div>
+          <div class="post-content">
+            Bài tập phần này chưa được cập nhật.
+          </div>
+
+          <!-- Nút Đọc thêm (Nếu muốn ẩn/hiện nội dung) -->
+          <!--
+          <button class="btn btn-primary btn-readmore" id="readMoreBtn">
+            Đọc thêm <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="extraContent" style="display: none; margin-top: 20px">
+            <p>
+              <!-- Nếu muốn thêm nội dung ẩn ở đây thì gõ vào -->
+            </p>
+          </div>
+        
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+
+    <!-- Custom JS (Menu Toggle) -->
+    <script>
+      // Điều khiển sidebar hiển thị/ẩn trên mobile
+      const toggleBtn = document.querySelector(".menu-toggle");
+      const sidebar = document.querySelector(".sidebar");
+
+      toggleBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+      });
+
+      fetch("/sidebar.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("sidebar").innerHTML = data;
+  })
+  .catch(error => console.error("Không thể load sidebar:", error));
+
+    </script>
+  </body>
+</html>
