@@ -2,303 +2,304 @@
   "questions": [
     {
       "id": 1,
-      "question": "Mục tiêu quan trọng nhất của hệ thống phân tán là gì?",
+      "question": "Mệnh đề nào thể hiện tính trong suốt về di trú tài nguyên?",
       "options": [
-        "Che giấu sự phân tán của tài nguyên",
-        "Đảm bảo tính sẵn sàng của tài nguyên",
-        "Cho phép chia sẻ tài nguyên",
-        "Quy mô hệ thống"
+        "A.Di chuyển tài nguyên để để mở rộng quy mô hệ thống",
+        "B.Di chuyển tài nguyên để làm cho hệ thống linh hoạt hơn",
+        "C.Di chuyển tài nguyên mà không ảnh hưởng tới việc cung cấp dịch vụ ",
+        "D.Di chuyển tài nguyên đề tăng tính bảo mật cho hệ thống"
       ],
-      "correct": 1,
-      "explanation": "Mục tiêu quan trọng nhất là đảm bảo tính sẵn sàng của tài nguyên, giúp người dùng có thể truy cập và sử dụng tài nguyên một cách liền mạch."
+      "correct": 2,
+      "explanation": "Di trú tài nguyên để che giấu việc tài nguyên được di chuyển giữa các nút khác nhau mà không thấy được, dịch vụ vẫn không bị ảnh hưởng."
     },
     {
       "id": 2,
-      "question": "Hai thành tựu cơ bản cho phép chuyển từ hệ thống tập trung sang hệ thống phân tán là gì?",
+      "question": "Kỹ thuật xử lý song song thường được áp dụng để:",
       "options": [
-        "Phát triển phần mềm và phần cứng",
-        "Phát triển bộ vi xử lý và mạng máy tính tốc độ cao",
-        "Phát triển CPU và RAM",
-        "Phát triển Internet và điện toán đám mây"
+        "A.Tăng số lượng kênh truyền logic",
+        "B.Tăng khả năng dự phòng cho hệ thống",
+        "C.Giảm tính tương tranh khi nhiều tiến trình máy chủ chạy đồng thời, mỗi tiên trình tương ứng với nhiều yêu cầu từ một tiến trình máy khách",
+        "D.Giảm tính tương tranh khi nhiều người dùng đồng thời gọi các lệnh hoặc tương tác với cùng một chương trình ứng dụng"
       ],
-      "correct": 1,
-      "explanation": "Hai thành tựu cơ bản là sự phát triển mạnh mẽ bộ vi xử lý cho máy tính cá nhân và sự phát minh ra mạng máy tính tốc độ cao."
+      "correct": 3,
+      "explanation": "Xử lý song song giúp giảm tính cạnh tranh tài nguyên và tăng hiệu suất xử lý với nhiều yêu cầu từ người dùng."
     },
     {
       "id": 3,
-      "question": "Ba yếu tố quyết định tốc độ tính toán trong hệ thống phân tán là gì?",
+      "question": "Đâu là điểm khác biệt giữa hệ thống phân tán và hệ thống độc lập?",
       "options": [
-        "CPU, RAM và ổ cứng",
-        "CPU, RAM và kênh truyền trên bo mạch chủ",
-        "CPU, Card đồ họa và RAM",
-        "CPU, Nguồn điện và RAM"
+        "A.Kênh truyền trên bo mạch chủ có tốc độ cao",
+        "B.Bộ vi xử lý tốc độ cao",
+        "C.Trao đổi thông tin giữa các máy tính",
+        "D.Dung lượng bộ nhớ RAM lớn"
       ],
-      "correct": 1,
-      "explanation": "Ba yếu tố quyết định tốc độ tính toán là Bộ vi xử lý trung tâm (CPU), Bộ nhớ (RAM), và Kênh truyền trên bo mạch chủ."
+      "correct": 2,
+      "explanation": "Hệ thống phân tán đặc trưng bởi sự trao đổi thông tin giữa các máy tính khác nhau qua mạng."
     },
     {
       "id": 4,
-      "question": "Trong những trường hợp nào bắt buộc phải xây dựng hệ thống phân tán?",
+      "question": "Các giao thức mức thấp đảm nhiệm chức năng nào?",
       "options": [
-        "Yêu cầu tính toán phân tán và khả năng chịu lỗi",
-        "Yêu cầu về hiệu năng và bảo mật",
-        "Yêu cầu về chi phí và thời gian",
-        "Yêu cầu về quản lý và bảo trì"
+        "A.Vận chuyển dữ liệu một cách tốt nhất có thể được giữa các thiết bị đầu cuối của người sử dụng",
+        "B.Vận chuyển dữ liệu một cách chính xác giữa các thiết bị đầu cuối của người sử dụng",
+        "C.Vận chuyển dữ liệu một cách tốt nhất có thể được giữa các tiến trình trên các thiết bị đầu cuối của người sử dụng",
+        "D.Vận chuyển dữ liệu một cách chính xác giữa các tiến trình trên các thiết bị đầu cuối của người sử dụng"
       ],
       "correct": 0,
-      "explanation": "Hệ thống phân tán bắt buộc được xây dựng khi có yêu cầu tính toán phân tán và yêu cầu khả năng chịu lỗi."
+      "explanation": "Các giao thức mức thấp chủ yếu đảm bảo việc truyền dữ liệu giữa các thiết bị đầu cuối càng tốt càng tốt, nhưng không cam kết chính xác tuyệt đối."
     },
     {
       "id": 5,
-      "question": "Đặc điểm nào của giải thuật KHÔNG TẬP TRUNG là quan trọng nhất?",
+      "question": "Lựa chọn các vấn đề cơ bản khi mở rộng quy mô hệ thống:",
       "options": [
-        "Không máy tính nào có đầy đủ thông tin về trạng thái hệ thống",
-        "Các máy tính ra quyết định chỉ dựa trên thông tin cục bộ",
-        "Lỗi một máy không ảnh hưởng đến các máy khác",
-        "Không tồn tại đồng hồ chung cho toàn bộ hệ thống"
+        "A.Đảm bảo tính tương thích với các nền tảng cài đặt",
+        "B.Nếu số lượng người dùng tăng thì yêu cầu nâng cấp hạ tầng hiện hành",
+        "C.Đảm bảo khả năng quản trị hệ thống",
+        "D.Có thể mở rộng theo phạm vi địa lý"
       ],
-      "correct": 2,
-      "explanation": "Đặc điểm quan trọng nhất là lỗi xảy ra trên một máy sẽ không ảnh hưởng đến các máy khác và không làm hỏng giải thuật."
+      "correct": 1,
+      "explanation": "Hệ thống phân tán cần mở rộng được về người dùng, phạm vi địa lý và khả năng quản trị mà không ảnh hưởng hiệu năng."
     },
     {
       "id": 6,
-      "question": "Khó khăn lớn nhất khi triển khai hệ thống phân tán là gì?",
+      "question": "Lựa chọn đặc điểm cơ bản của hệ thống lan tỏa phân tán:",
       "options": [
-        "Chi phí xây dựng cao",
-        "Khó tích hợp các phần mềm khác nhau",
-        "Nhiều loại máy tính và thiết bị mạng khác nhau",
-        "Thời gian phát triển lâu"
+        "A.Kênh truyền tốc độ cao",
+        "B.Các nút mạng cố định tại một vị trí địa lý",
+        "C.Các nút mạng không có khả năng nhận biết sự thay đổi môi trường",
+        "D.Thông lượng không ổn định"
       ],
-      "correct": 1,
-      "explanation": "Khó khăn lớn nhất là việc tích hợp các phần mềm vì chúng được phát triển trên các ngôn ngữ lập trình khác nhau."
+      "correct": 2,
+      "explanation": "Trong hệ thống lan tỏa, các nút mạng không có khả năng nhận biết rõ ràng sự thay đổi môi trường."
     },
     {
       "id": 7,
-      "question": "Điểm khác biệt giữa điện toán đám mây và điện toán lưới là gì?",
+      "question": "Truyền thông luồng được sử dụng trong trường hợp vận chuyển dữ liệu:",
       "options": [
-        "Cách thức xử lý dữ liệu",
-        "Phương thức truy cập tài nguyên",
-        "Kiến trúc hệ thống",
-        "Công nghệ sử dụng"
+        "A.Yêu cầu đáp ứng thời gian thực",
+        "B.Yêu cầu độ trễ thấp",
+        "C.Yêu cầu lượng dữ liệu lớn",
+        "D.Yêu cầu tính liên tục và đồng bộ"
       ],
-      "correct": 1,
-      "explanation": "Điện toán đám mây không cho phép người dùng truy cập trực tiếp vào tài nguyên, trong khi điện toán lưới cho phép ảo hóa tài nguyên."
+      "correct": [0, 1, 2, 3],
+      "explanation": "Truyền thông luồng phù hợp cho các ứng dụng yêu cầu thời gian thực, độ trễ thấp và tính liên tục cao."
     },
     {
       "id": 8,
-      "question": "Tính trong suốt về vị trí trong hệ thống phân tán đảm bảo điều gì?",
+      "question": "Mệnh đề nào thể hiện tính trong suốt về tương tranh?",
       "options": [
-        "Người dùng không biết vị trí lưu trữ tài nguyên",
-        "Tài nguyên có thể di chuyển tự do",
-        "Dữ liệu được sao lưu nhiều nơi",
-        "Hệ thống hoạt động liên tục"
+        "A.Thể hiện những tài nguyên được nhiều người truy nhập",
+        "B.Cung cấp cách nhìn nhất quán về tài nguyên",
+        "C.Nhân bản tài nguyên sẽ làm tăng tính tương tranh",
+        "D.Chia sẻ tài nguyên nhiều người đồng thời truy nhập"
       ],
-      "correct": 0,
-      "explanation": "Tính trong suốt về vị trí che giấu nơi đặt tài nguyên, người dùng không cần biết tài nguyên được lưu trữ ở đâu."
+      "correct": 1,
+      "explanation": "Tính trong suốt về tương tranh giúp người dùng thấy hệ thống như thể không có sự chia sẻ tài nguyên."
     },
     {
       "id": 9,
-      "question": "Đặc điểm của hệ thống điện toán cụm là gì?",
+      "question": "Đặc điểm hệ thống đặt tên trong hệ thống phân tán:",
       "options": [
-        "Các máy tính khác nhau về phần cứng",
-        "Sử dụng nhiều hệ điều hành khác nhau",
-        "Các máy tính cùng HĐH kết nối mạng tốc độ cao",
-        "Không yêu cầu tính đồng nhất"
+        "A.Qui tắc đặt tên phải đáp ứng yêu cầu về hiệu năng khi mở rộng qui mô hệ thống",
+        "B.Đặt tên phải tuân thủ qui định của hệ thống NFS",
+        "C.Hệ thống đặt tên do một máy tính quản lý",
+        "D.Tên của các thực thể phải thân thiện với người dùng"
       ],
-      "correct": 2,
-      "explanation": "Điện toán cụm yêu cầu các máy tính cá nhân được cài đặt cùng một loại HĐH và kết nối với nhau trong mạng tốc độ cao."
+      "correct": 3,
+      "explanation": "Tên trong hệ thống phân tán nên dễ hiểu, thân thiện để đơn giản hóa truy cập và quản lý."
     },
     {
       "id": 10,
-      "question": "Mục tiêu chính của hệ điều hành phân tán là gì?",
+      "question": "Mệnh đề nào đúng khi nói về hệ thống điện toán cụm?",
       "options": [
-        "Tăng hiệu năng xử lý",
-        "Che giấu và quản lý tài nguyên phần cứng",
-        "Đảm bảo tính bảo mật",
-        "Tối ưu hóa mạng"
+        "A.Các máy tính thuộc nhiều miền quản lý khác nhau nhưng phối hợp hoạt động với nhau như một thể thống nhất",
+        "B.Các máy tính được cài đặt các hệ điều hành giống nhau và kết nối với nhau qua đường truyền tốc độ cao",
+        "C.Các thiết bị mạng được kết nối với nhau trong mạng cục bộ",
+        "D.Các thiết bị mạng được kết nối với nhau qua đường truyền tốc độ cao"
       ],
       "correct": 1,
-      "explanation": "Mục tiêu chính của HĐH phân tán là che giấu và quản lý các tài nguyên phần cứng để người dùng không cần quan tâm đến chi tiết triển khai."
+      "explanation": "Hệ thống điện toán cụm gồm các máy cấu hình giống nhau kết nối qua mạng tốc độ cao để xử lý tập trung."
     },
     {
       "id": 11,
-      "question": "Trong đa xử lý đối xứng, điều gì được đảm bảo?",
+      "question": "Hệ điều hành mạng có chức năng cơ bản nào?",
       "options": [
-        "Mỗi CPU có nhiệm vụ riêng",
-        "Bất kỳ CPU nào cũng có thể xử lý mọi tiến trình",
-        "CPU chính điều khiển các CPU khác",
-        "Các CPU hoạt động độc lập"
+        "A.Quản lý tài nguyên cục bộ",
+        "B.Quản lý tài nguyên mạng",
+        "C.Định danh tiến trình trên mạng",
+        "D.Quản lý kết nối mạng"
       ],
-      "correct": 1,
-      "explanation": "Trong đa xử lý đối xứng, bộ xử lý nào cũng có thể chạy một loại tiến trình bất kỳ, giao tiếp thông qua bộ nhớ dùng chung."
+      "correct": [0, 1, 2, 3],
+      "explanation": "Hệ điều hành mạng đảm nhiệm quản lý tài nguyên cục bộ và mạng, định danh tiến trình, và xử lý kết nối mạng."
     },
     {
       "id": 12,
-      "question": "Tính mở của hệ thống phân tán thể hiện qua đặc điểm nào?",
+      "question": "Mệnh đề nào đúng với tính minh bạch về truy cập trong hệ thống phân tán?",
       "options": [
-        "Khả năng mở rộng không giới hạn",
-        "Cung cấp dịch vụ theo chuẩn",
-        "Tính linh hoạt cao",
-        "Khả năng tự động hóa"
+        "A.Người dùng có thể truy cập tài nguyên mà không biết vị trí của nó",
+        "B.Người dùng không biết tài nguyên được nhân bản bao nhiêu bản",
+        "C.Người dùng không biết tài nguyên đang được di trú",
+        "D.Người dùng có thể truy cập tài nguyên mà không cần biết đến phương pháp truy cập cụ thể"
       ],
-      "correct": 1,
-      "explanation": "Tính mở thể hiện qua khả năng cung cấp các dịch vụ theo quy tắc chuẩn mô tả cú pháp và ngữ nghĩa của các dịch vụ."
+      "correct": 3,
+      "explanation": "Tính trong suốt về truy cập là khả năng che giấu chi tiết phương pháp truy cập tài nguyên."
     },
     {
       "id": 13,
-      "question": "Tại sao khó mở rộng quy mô địa lý trong hệ thống phân tán?",
+      "question": "Trong hệ thống phân tán, tiến trình nào chịu trách nhiệm gửi yêu cầu dịch vụ?",
       "options": [
-        "Chi phí cao",
-        "Vấn đề bảo mật",
-        "Sử dụng truyền thông đồng bộ",
-        "Khó khăn trong quản lý"
+        "A.Tiến trình máy chủ",
+        "B.Tiến trình trung gian",
+        "C.Tiến trình mạng",
+        "D.Tiến trình máy khách"
       ],
-      "correct": 2,
-      "explanation": "Khó mở rộng quy mô địa lý do dựa trên phương pháp truyền thông đồng bộ, tiến trình máy khách bị phong tỏa trong thời gian chờ kết quả."
+      "correct": 3,
+      "explanation": "Tiến trình máy khách gửi yêu cầu tới máy chủ để nhận dữ liệu hoặc dịch vụ."
     },
     {
       "id": 14,
-      "question": "Đặc điểm nào KHÔNG phải của hệ thống lan tỏa phân tán?",
+      "question": "Đâu không phải là lợi ích của việc nhân bản tài nguyên trong hệ phân tán?",
       "options": [
-        "Thông lượng không ổn định",
-        "Vị trí cố định",
-        "Tốc độ truyền dẫn thay đổi",
-        "Tính không ổn định về vị trí"
+        "A.Tăng độ sẵn sàng của tài nguyên",
+        "B.Tăng hiệu suất truy cập tài nguyên",
+        "C.Giảm tính tương tranh tài nguyên",
+        "D.Tăng độ phức tạp trong quản lý nhất quán"
       ],
-      "correct": 1,
-      "explanation": "Hệ thống lan tỏa phân tán có đặc điểm là thông lượng không ổn định và tính không ổn định về vị trí cũng như tốc độ truyền dẫn."
+      "correct": 3,
+      "explanation": "Mặc dù nhân bản tăng sẵn sàng và hiệu suất, nhưng nó cũng làm tăng độ phức tạp trong đảm bảo tính nhất quán."
     },
     {
       "id": 15,
-      "question": "Kiến trúc nào phù hợp nhất cho ứng dụng thời gian thực?",
+      "question": "Giao thức nào cung cấp kênh truyền tin cậy trong mạng?",
       "options": [
-        "Kiến trúc phân tầng",
-        "Kiến trúc đối tượng phân tán",
-        "Kiến trúc dựa trên sự kiện",
-        "Kiến trúc tập trung"
+        "A.UDP",
+        "B.IP",
+        "C.TCP",
+        "D.ICMP"
       ],
-      "correct": 1,
-      "explanation": "Kiến trúc đối tượng phân tán có thời gian trễ thấp nên phù hợp với ứng dụng thời gian thực."
+      "correct": 2,
+      "explanation": "TCP là giao thức cung cấp truyền thông tin cậy, đảm bảo thứ tự và không mất gói tin."
     },
     {
       "id": 16,
-      "question": "Trong tính trong suốt, loại nào liên quan đến việc chia sẻ tài nguyên theo cách cộng tác?",
+      "question": "Hệ thống phân tán cần đạt được điều gì sau đây?",
       "options": [
-        "Trong suốt truy nhập",
-        "Trong suốt vị trí",
-        "Trong suốt tương tranh",
-        "Trong suốt nhân bản"
+        "A.Sự phụ thuộc vào một máy chủ trung tâm",
+        "B.Tính minh bạch và khả năng chịu lỗi",
+        "C.Tập trung hóa xử lý dữ liệu",
+        "D.Cách ly tài nguyên và tiến trình"
       ],
-      "correct": 2,
-      "explanation": "Trong suốt tương tranh liên quan đến việc chia sẻ tài nguyên theo cách cộng tác và cung cấp cái nhìn nhất quán về tài nguyên."
+      "correct": 1,
+      "explanation": "Hệ thống phân tán cần đảm bảo tính minh bạch (transparency) và khả năng tiếp tục hoạt động khi xảy ra lỗi."
     },
     {
       "id": 17,
-      "question": "Đặc điểm nào của tính mở trong hệ thống phân tán là quan trọng nhất?",
+      "question": "Tại sao cần đồng bộ thời gian trong hệ thống phân tán?",
       "options": [
-        "Khả năng dễ dàng cấu hình",
-        "Tuân thủ chuẩn",
-        "Khả năng tương tác",
-        "Tính linh hoạt"
+        "A.Để đảm bảo hiệu suất xử lý cao hơn",
+        "B.Để đồng bộ cơ sở dữ liệu giữa các nút",
+        "C.Để ghi log chính xác và sắp xếp sự kiện theo thứ tự",
+        "D.Để tiết kiệm băng thông mạng"
       ],
-      "correct": 0,
-      "explanation": "Khả năng dễ dàng cấu hình hệ thống từ các thành phần khác nhau là đặc điểm quan trọng nhất của tính mở."
+      "correct": 2,
+      "explanation": "Đồng bộ thời gian giúp sắp xếp chính xác các sự kiện và đảm bảo tính nhất quán trong hệ thống."
     },
     {
       "id": 18,
-      "question": "Kỹ thuật nào KHÔNG được sử dụng để xử lý quy mô hệ thống?",
+      "question": "Mô hình kiến trúc 3 lớp trong hệ thống phân tán bao gồm?",
       "options": [
-        "Che giấu trễ truyền thông",
-        "Phân tán",
-        "Nhân bản",
-        "Tập trung hóa"
+        "A.Trình duyệt - Máy chủ - Cơ sở dữ liệu",
+        "B.Giao diện người dùng - Logic ứng dụng - Lưu trữ dữ liệu",
+        "C.Frontend - Middleware - Backend",
+        "D.Client - Router - Server"
       ],
-      "correct": 3,
-      "explanation": "Tập trung hóa không phải là kỹ thuật xử lý quy mô hệ thống. Các kỹ thuật chính là che giấu trễ truyền thông, phân tán và nhân bản."
+      "correct": 1,
+      "explanation": "Mô hình 3 lớp bao gồm giao diện người dùng, xử lý nghiệp vụ và lưu trữ dữ liệu tách biệt."
     },
     {
       "id": 19,
-      "question": "Điểm yếu chính của kiến trúc phân tầng là gì?",
+      "question": "Trong hệ thống phân tán, việc sao lưu dữ liệu giúp đạt được mục tiêu gì?",
       "options": [
-        "Khó bảo trì",
-        "Hiệu năng giảm",
-        "Không linh hoạt",
-        "Khó mở rộng"
+        "A.Tăng hiệu năng xử lý",
+        "B.Bảo vệ dữ liệu trước sự cố",
+        "C.Giảm chi phí lưu trữ",
+        "D.Tối ưu mạng truyền tải"
       ],
       "correct": 1,
-      "explanation": "Điểm yếu chính của kiến trúc phân tầng là hiệu năng giảm, mặc dù nó có tính chính xác cao và dễ bảo trì."
+      "explanation": "Sao lưu giúp bảo vệ dữ liệu khi có sự cố như lỗi ổ cứng hoặc mất điện."
     },
     {
       "id": 20,
-      "question": "Đặc điểm nào không thuộc về hệ điều hành mạng?",
+      "question": "Khi nào nên sử dụng hệ thống phân tán thay vì hệ thống tập trung?",
       "options": [
-        "Liên kết lỏng",
-        "Dùng cho máy tính không thuần nhất",
-        "Liên kết chặt",
-        "Cung cấp dịch vụ truy cập từ xa"
+        "A.Khi yêu cầu đơn giản, dễ quản lý",
+        "B.Khi cần tính sẵn sàng và khả năng mở rộng cao",
+        "C.Khi hệ thống không có kết nối mạng",
+        "D.Khi tài nguyên tập trung ở một nơi"
       ],
-      "correct": 2,
-      "explanation": "Liên kết chặt là đặc điểm của hệ điều hành phân tán, không phải hệ điều hành mạng."
+      "correct": 1,
+      "explanation": "Hệ phân tán phù hợp với môi trường cần độ tin cậy, khả năng mở rộng và phân tán địa lý."
     },
     {
       "id": 21,
-      "question": "Tại sao nhân bản tài nguyên có thể giảm tính nhất quán của hệ thống?",
+      "question": "Middleware trong hệ thống phân tán có vai trò gì?",
       "options": [
-        "Tăng chi phí lưu trữ",
-        "Khó đồng bộ hóa dữ liệu",
-        "Tăng độ trễ mạng",
-        "Phức tạp trong quản lý"
+        "A.Giao tiếp giữa các phần cứng",
+        "B.Tăng tốc độ CPU",
+        "C.Cầu nối giữa ứng dụng và hệ điều hành mạng",
+        "D.Quản lý bộ nhớ máy chủ"
       ],
-      "correct": 1,
-      "explanation": "Nhân bản tài nguyên làm giảm tính nhất quán vì khó đồng bộ hóa dữ liệu giữa các bản sao."
+      "correct": 2,
+      "explanation": "Middleware giúp liên kết ứng dụng với hạ tầng mạng và phân phối tài nguyên hiệu quả."
     },
     {
       "id": 22,
-      "question": "Vai trò chính của phần mềm trung gian trong hệ thống phân tán là gì?",
+      "question": "Đâu là khó khăn chính của việc đồng bộ dữ liệu trong hệ thống phân tán?",
       "options": [
-        "Tăng hiệu năng",
-        "Cung cấp tính trong suốt",
-        "Quản lý tài nguyên",
-        "Đảm bảo bảo mật"
+        "A.Số lượng người dùng ít",
+        "B.Kết nối mạng không ổn định",
+        "C.Hệ thống không hỗ trợ cơ chế đồng bộ",
+        "D.Tốc độ xử lý chậm"
       ],
       "correct": 1,
-      "explanation": "Phần mềm trung gian đóng vai trò chính trong việc cung cấp tính trong suốt cho hệ thống phân tán."
+      "explanation": "Mạng không ổn định khiến dữ liệu khó cập nhật đồng bộ giữa các nút."
     },
     {
       "id": 23,
-      "question": "Trong kiến trúc khách-chủ, tầng nào đảm nhiệm việc xử lý nghiệp vụ?",
+      "question": "Mệnh đề nào thể hiện tính trong suốt về lỗi trong hệ thống phân tán?",
       "options": [
-        "Tầng giao diện người dùng",
-        "Tầng truy cập dữ liệu",
-        "Tầng trung gian",
-        "Tầng xử lý nghiệp vụ"
+        "A.Hệ thống tự động phục hồi sau lỗi mà không cần người dùng biết",
+        "B.Người dùng cần thực hiện thao tác khắc phục lỗi",
+        "C.Hệ thống sẽ hiển thị lỗi ngay khi xảy ra",
+        "D.Hệ thống ghi log lỗi để phân tích sau"
       ],
-      "correct": 3,
-      "explanation": "Trong kiến trúc khách-chủ, tầng xử lý nghiệp vụ đảm nhiệm việc thực hiện các quy tắc nghiệp vụ của ứng dụng."
+      "correct": 0,
+      "explanation": "Tính trong suốt về lỗi đảm bảo người dùng không bị ảnh hưởng bởi các sự cố nội bộ."
     },
     {
       "id": 24,
-      "question": "Ưu điểm của kiến trúc không tập trung so với kiến trúc tập trung là gì?",
+      "question": "Tính năng nào sau đây không phải là yêu cầu chính của hệ thống phân tán?",
       "options": [
-        "Dễ triển khai hơn",
-        "Chi phí thấp hơn",
-        "Khả năng dự phòng nóng và cân bằng tải",
-        "Dễ quản lý hơn"
+        "A.Khả năng mở rộng",
+        "B.Tính sẵn sàng cao",
+        "C.Khả năng bảo mật dữ liệu",
+        "D.Sự phụ thuộc vào máy chủ trung tâm"
       ],
-      "correct": 2,
-      "explanation": "Kiến trúc không tập trung có ưu điểm là có khả năng dự phòng nóng và cân bằng tải tốt hơn so với kiến trúc tập trung."
+      "correct": 3,
+      "explanation": "Hệ thống phân tán không nên phụ thuộc vào máy chủ trung tâm để tránh điểm lỗi duy nhất."
     },
     {
       "id": 25,
-      "question": "Trong hệ thống thông tin phân tán, yếu tố nào là quan trọng nhất?",
+      "question": "Trong hệ phân tán, replication (nhân bản) giúp đạt được điều gì?",
       "options": [
-        "Tốc độ xử lý",
-        "Tính nhất quán dữ liệu",
-        "Khả năng mở rộng",
-        "Tính bảo mật"
+        "A.Tăng chi phí phần cứng",
+        "B.Giảm hiệu suất do trùng lặp dữ liệu",
+        "C.Tăng độ sẵn sàng và tin cậy của hệ thống",
+        "D.Làm hệ thống phức tạp hơn"
       ],
-      "correct": 1,
-      "explanation": "Trong hệ thống thông tin phân tán, tính nhất quán dữ liệu là yếu tố quan trọng nhất, đòi hỏi sự phối hợp xử lý giữa các máy chủ."
+      "correct": 2,
+      "explanation": "Replication giúp tăng tính sẵn sàng và đảm bảo hệ thống hoạt động liên tục khi xảy ra lỗi."
     }
+   
   ]
 }
