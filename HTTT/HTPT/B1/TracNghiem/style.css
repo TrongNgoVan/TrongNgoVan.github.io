@@ -1,4 +1,4 @@
- :root {
+  :root {
       --primary-color: #2563eb;
       --secondary-color: #64748b;
       --success-color: #16a34a;
@@ -245,6 +245,7 @@
       transition: all 0.3s ease;
       font-size: 1rem;
       line-height: 1.5;
+      position: relative;
     }
 
     .option:hover {
@@ -270,6 +271,94 @@
       background: var(--danger-color);
       border-color: var(--danger-color);
       color: white;
+    }
+
+    /* Multi-choice specific styles */
+    .option.multi-choice {
+      padding-left: 3rem;
+    }
+
+    .option.multi-choice::before {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border-color);
+      border-radius: 4px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    .option.multi-choice.selected::before {
+      background: white;
+      border-color: white;
+    }
+
+    .option.multi-choice.selected::after {
+      content: '✓';
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary-color);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .option.multi-choice.correct::before {
+      background: white;
+      border-color: white;
+    }
+
+    .option.multi-choice.correct::after {
+      content: '✓';
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--success-color);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .option.multi-choice.wrong::before {
+      background: white;
+      border-color: white;
+    }
+
+    .option.multi-choice.wrong::after {
+      content: '✗';
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--danger-color);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* Question type indicator */
+    .question-type {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .question-type.single {
+      background: #dbeafe;
+      color: var(--primary-color);
+    }
+
+    .question-type.multiple {
+      background: #fef3c7;
+      color: var(--warning-color);
     }
 
     .explanation {
