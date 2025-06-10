@@ -1,0 +1,178 @@
+ [ 
+    {
+      "id": 122,
+      "type": "single" ,
+      "question": "Mệnh đề nào đúng với tính minh bạch về truy cập trong hệ thống phân tán?",
+      "options": [
+        "A.Người dùng có thể truy cập tài nguyên mà không biết vị trí của nó",
+        "B.Người dùng không biết tài nguyên được nhân bản bao nhiêu bản",
+        "C.Người dùng không biết tài nguyên đang được di trú",
+        "D.Người dùng có thể truy cập tài nguyên mà không cần biết đến phương pháp truy cập cụ thể"
+      ],
+      "correct": 3,
+      "explanation": "Tính trong suốt về truy cập là khả năng che giấu chi tiết phương pháp truy cập tài nguyên."
+    } ,
+    {
+      "id": 15,
+      "type": "single",
+      "question": "Phương thức nào được dùng để truyền thông luồng?",
+      "options": [
+        "A. Phương thức đồng bộ",
+        "B. Phương thức đẳng thời",
+        "C. Phương thức không đồng bộ",
+        "D. Phương thức lan tỏa ngẫu nhiên"
+      ],
+      "correct": 1,
+      "explanation": " ."
+    },
+    {
+      "id": 16,
+      "type": "single",
+      "question": "Trong hệ thống phân tán, tính nhất quán cuối cùng (eventual consistency) có nghĩa là gì?",
+      "options": [
+        "Dữ liệu sẽ luôn giống nhau tại mọi thời điểm",
+        "Dữ liệu sẽ đồng bộ sau một khoảng thời gian nhất định",
+        "Dữ liệu sẽ không bao giờ thay đổi",
+        "Dữ liệu sẽ bị mất khi có lỗi"
+      ],
+      "correct": 1,
+      "explanation": "Tính nhất quán cuối cùng đảm bảo rằng sau một khoảng thời gian, tất cả các bản sao dữ liệu sẽ trở nên nhất quán."
+    }
+    ,{
+      "id": 16,
+      "type": "single" ,
+      "question": "Tại sao cần đồng bộ thời gian trong hệ thống phân tán?",
+      "options": [
+        "A.Để đảm bảo hiệu suất xử lý cao hơn",
+        "B.Để đồng bộ cơ sở dữ liệu giữa các nút",
+        "C.Để ghi log chính xác và sắp xếp sự kiện theo thứ tự",
+        "D.Để tiết kiệm băng thông mạng"
+      ],
+      "correct": 2,
+      "explanation": "Đồng bộ thời gian giúp sắp xếp chính xác các sự kiện và đảm bảo tính nhất quán trong hệ thống."
+    },
+    {
+        "id": 19,
+        "type": "single",
+        "question": "Truyền thông điệp hàng đợi có đặc điểm gì?",
+        "options": [
+            "A. Phù hợp với các ứng dụng truyền thông thời gian thực",
+            "B. Yêu cầu sự phối hợp đồng bộ giữa tiến trình gửi và tiến trình nhận",
+            "C. Phải xây dựng hàng đợi cho từng tiến trình",
+            "D. Dữ liệu chỉ bị xóa khỏi hàng đợi khi đảm bảo bên nhận đã nhận được thành công"
+        ],
+        "correct": 3,
+        "explanation": "Trong truyền thông điệp hàng đợi, dữ liệu chỉ bị xóa khi bên nhận đã xác nhận nhận thành công."
+    }
+    ,
+    {
+      "id": 18,
+      "type": "single" ,
+      "question": "Trong hệ thống phân tán, việc sao lưu dữ liệu giúp đạt được mục tiêu gì?",
+      "options": [
+        "A.Tăng hiệu năng xử lý",
+        "B.Bảo vệ dữ liệu trước sự cố",
+        "C.Giảm chi phí lưu trữ",
+        "D.Tối ưu mạng truyền tải"
+      ],
+      "correct": 1,
+      "explanation": "Sao lưu giúp bảo vệ dữ liệu khi có sự cố như lỗi ổ cứng hoặc mất điện."
+    },
+     {
+      "id": 19,
+      "type": "single" ,
+      "question": "Trong hệ thống phân tán, mệnh đề nào đúng về việc đồng bộ thời gian?",
+      "options": [
+        "A.Đồng bộ thời gian là không cần thiết",
+        "B.Đồng bộ thời gian chỉ cần thiết khi có lỗi xảy ra",
+        "C.Đồng bộ thời gian giúp sắp xếp sự kiện theo thứ tự chính xác",
+        "D.Đồng bộ thời gian làm giảm hiệu suất hệ thống"
+      ],
+      "correct": 2,
+      "explanation": "Đồng bộ thời gian là rất quan trọng trong hệ thống phân tán để đảm bảo rằng các sự kiện được ghi nhận và xử lý theo thứ tự chính xác."
+    }
+    ,{
+      "id": 24,
+      "type": "single",
+      "question": "Vai trò của hệ thống tên trong hệ phân tán là gì?",
+      "options": [
+        "A. Chia sẻ tài nguyên",
+        "B. Hạn chế dư thừa dữ liệu",
+        "C. Xác định duy nhất các thực thể",
+        "D. Đơn giản hóa việc quản lý tài nguyên"
+      ],
+      "correct": 2,
+      "explanation": "Hệ thống tên giúp xác định duy nhất các thực thể trong hệ thống phân tán, từ đó hỗ trợ việc quản lý và truy cập tài nguyên."
+    },
+     {
+        "id": 25,
+        "type": "single",
+        "question": "Lý do chính để xây dựng các ứng dụng phân tán là gì?",
+        "options": [
+            "A. Bảo mật dữ liệu cho người sử dụng",
+            "B. Khai thác khả năng tính toán của các máy tính chuyên dụng",
+            "C. Hệ điều hành hiện nay đòi hỏi phải sử dụng các ứng dụng phân tán",
+            "D. Tôn trọng quyền quản lý và quyền sở hữu dữ liệu"
+        ],
+        "correct": 1,
+        "explanation": "Ứng dụng phân tán giúp khai thác hiệu quả khả năng tính toán của nhiều máy tính, từ đó cải thiện hiệu suất và khả năng mở rộng."
+     },
+     {
+        "id": 22,
+      "type": "single" ,
+      "question": "Bản chất trao đổi thông tin giữa các tiến trình trong hệ thống phân tán sử dụng:",
+      "options": [
+        "Các giao thức phân giải tên miền",
+        "Các giao thức quản lý và điều khiển mạng",
+        "Các giao thức truyền tin truyền thống đã qui định trong các tầng của mạng",
+        "Các giao thức quản lý tập tin trong môi trường phân tán"
+      ],
+      "correct": 2,
+      "explanation": "Trao đổi thông tin giữa các tiến trình trong hệ thống phân tán thường sử dụng các giao thức truyền tin đã được chuẩn hóa trong các tầng của mạng."
+     },
+
+     {
+        "id": 9,
+      "type": "single" ,
+      "question": "Đặc điểm hệ thống đặt tên trong hệ thống phân tán:",
+      "options": [
+        "Qui tắc đặt tên phải đáp ứng yêu cầu về hiệu năng khi mở rộng qui mô hệ thống",
+        "Đặt tên phải tuân thủ qui định của hệ thống NFS",
+        "Hệ thống đặt tên do một máy tính quản lý",
+        "Tên của các thực thể phải thân thiện với người dùng"
+      ],
+      "correct": 0,
+      "explanation": "Qui tắc đặt tên trong hệ thống phân tán phải phù hợp để sau này còn mở rộng qui mô hệ thống mà vẫn đảm bảo tính duy nhất ( vì tên có thể cài trên nhiều máy tính khác nhau ) ."
+     },
+      {
+      "id": 4,
+      "type": "single",
+      "question": "Các giao thức mức thấp đảm nhiệm chức năng nào?",
+      "options": [
+        "Vận chuyển dữ liệu một cách tốt nhất có thể được giữa các thiết bị đầu cuối của người sử dụng",
+        "Vận chuyển dữ liệu một cách chính xác giữa các thiết bị đầu cuối của người sử dụng",
+        "Vận chuyển dữ liệu một cách tốt nhất có thể được giữa các tiến trình trên các thiết bị đầu cuối của người sử dụng",
+        "Vận chuyển dữ liệu một cách chính xác giữa các tiến trình trên các thiết bị đầu cuối của người sử dụng"
+      ],
+      "correct": 0,
+      "explanation": "Các giao thức mức thấp chủ yếu đảm bảo việc truyền dữ liệu giữa các thiết bị đầu cuối càng tốt càng tốt, nhưng không cam kết chính xác tuyệt đối."
+    }
+    ,
+    {
+      "id": 7,
+      "type": "single" ,
+      "question": "Truyền thông luồng được sử dụng trong trường hợp vận chuyển dữ liệu:",
+      "options": [
+        "Yêu cầu đáp ứng thời gian thực",
+        "Yêu cầu độ trễ thấp",
+        "Yêu cầu lượng dữ liệu lớn",
+        "Yêu cầu tính liên tục và đồng bộ",
+        "Yêu cầu tính chính xác"
+      ],
+      "correct": 3,
+      "explanation": "Truyền thông luồng( nhiều loại dữ liệu ) thường được sử dụng trong các ứng dụng yêu cầu tính liên tục và đồng bộ, các đáp án khác chỉ đúng 1 chút thôi, đây là đáp án đầy đủ nhất."
+    }
+        
+
+  ]
+

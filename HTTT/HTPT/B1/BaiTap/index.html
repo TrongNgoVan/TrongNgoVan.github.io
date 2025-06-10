@@ -40,8 +40,31 @@
             Ngày đăng: 03/06/2025 | Chuyên mục: Khoa học Công nghệ, Hệ thống phân tán
           </div>
           <div class="post-content">
-            Bài tập phần này chưa được cập nhật.
-          </div>
+  <h4>Bài tập về Giải thuật Cristian</h4>
+
+  <form id="quizForm">
+    <div class="mb-4">
+      <label class="form-label"><strong>Câu 1:</strong> Cho T1 = 100ms, T2 = 150ms, T3 = 160ms, T4 = 200ms. Hãy tính độ lệch thời gian Ɵ (theta)?</label>
+      <input type="number" step="0.01" class="form-control" id="ans1" placeholder="Nhập kết quả (ms)">
+      <div id="result1" class="mt-2"></div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label"><strong>Câu 2:</strong> Với cùng dữ liệu trên, hãy tính độ trễ mạng một chiều δ?</label>
+      <input type="number" step="0.01" class="form-control" id="ans2" placeholder="Nhập kết quả (ms)">
+      <div id="result2" class="mt-2"></div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label"><strong>Câu 3:</strong> Nếu Ɵ = -10ms, hệ thống nên điều chỉnh thời gian như thế nào?</label>
+      <input type="text" class="form-control" id="ans3" placeholder="Nhập cách xử lý">
+      <div id="result3" class="mt-2"></div>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="submitAnswers()">Nộp bài</button>
+  </form>
+</div>
+
 
           <!-- Nút Đọc thêm (Nếu muốn ẩn/hiện nội dung) -->
           <!--
