@@ -13,17 +13,15 @@ html {
 }
 .main-wrapper {
   display: flex;
-  min-height: 100vh; /* Toàn màn hình */
+  height: 100vh; /* Toàn màn hình */
   overflow: hidden;
 }
-
-
-
-
 
 /* Sidebar bên trái */
 .sidebar {
   width: 250px;
+  height: 100%; /* Chiếm toàn bộ chiều cao */
+  overflow-y: auto; /* Cho phép cuộn độc lập */
   background: linear-gradient(180deg, #0812a7 0%, #1f1f1f 100%);
   color: #fff;
   padding: 40px 20px;
@@ -85,6 +83,8 @@ html {
 /* Nội dung bên phải */
 .content-area {
   flex: 1;
+  height: 100%; /* Chiếm toàn bộ chiều cao */
+  overflow-y: auto; /* Cho phép cuộn độc lập */
   padding: 20px 30px;
 }
 .content-topbar {
@@ -208,6 +208,15 @@ html {
 .nav-links li:hover > .dropdown-menu {
   display: block;
 }
+.sidebar {
+  overflow: visible;
+}
+
+.sidebar-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
 /* Tùy chỉnh cho các mục trong dropdown */
 .dropdown-menu li a {
   padding: 8px 15px;
@@ -218,8 +227,6 @@ html {
 .dropdown-menu li a:hover {
   background-color: #757a80;
 }
-
-
 
 .nav-links li {
   list-style: none;
@@ -233,13 +240,6 @@ html {
   color: white;
   margin-right: 10px;
 }
-
-
-
-
-
-
-
 
 /* MENU TOGGLE CHO MOBILE */
 .menu-toggle {
@@ -259,6 +259,8 @@ html {
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
+    height: 100vh; /* Chiếm toàn bộ màn hình */
+    overflow-y: auto; /* Giữ khả năng cuộn */
     left: -270px; /* Ẩn sidebar ra ngoài màn hình */
     top: 0;
     height: 100%;
@@ -300,12 +302,11 @@ pre {
 }
 /* Responsive: hiển thị menu toggle ở mobile */
 
- 
-  header {
-    text-align: center;
-    margin-bottom: 30px;
-  }
-  header h1 {
-    font-size: 2.5rem;
-    color: #333;
-  }
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-size: 2.5rem;
+  color: #333;
+}
