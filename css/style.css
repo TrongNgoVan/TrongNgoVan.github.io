@@ -117,6 +117,20 @@ html {
 .introduction li strong {
   color: #006600;
 }
+.achievement-preview {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+}
+.achievement-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+}
 
 /* Danh sách bài viết */
 .post-list {
@@ -309,4 +323,175 @@ header {
 header h1 {
   font-size: 2.5rem;
   color: #333;
+}
+
+/* Trang giới thiệu: chỉ áp dụng cho vùng nội dung, không ảnh hưởng sidebar */
+.profile-page .content-area {
+  box-sizing: border-box;
+  padding: 32px clamp(20px, 4vw, 56px);
+  background: #f6f8fc;
+  color: #303b4b;
+}
+.profile-page .content-area .content-topbar,
+.profile-page .content-area .introduction {
+  width: 100%;
+  max-width: 1040px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.profile-page .content-area .content-topbar {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom-color: #d9e2ef;
+}
+.profile-page .content-area .content-topbar h1 {
+  margin: 0;
+  color: #1f3b69;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.profile-page .content-area .introduction {
+  color: #35445a;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.profile-page .profile-section-title {
+  margin: 36px 0 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #d9e2ef;
+  color: #1f3b69;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.profile-page .profile-section-lead {
+  margin-bottom: 14px;
+  color: #5b6d84;
+}
+.profile-page .focus-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.profile-page .focus-list > li {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid #dce5f0;
+  border-radius: 4px;
+  background: #fff;
+  color: #34445b;
+  font-weight: 700;
+}
+.profile-page .focus-list ul {
+  margin: 5px 0 0;
+  padding-left: 18px;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.profile-page .focus-list ul li {
+  margin: 0;
+}
+.profile-page .experience-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.profile-page .experience-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 14px 18px;
+  border-left: 3px solid #315f9f;
+  background: #edf3fa;
+}
+.profile-page .experience-list strong {
+  color: #28558e;
+}
+.profile-page .achievement-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dce4ef;
+  border-radius: 4px;
+  background: #fff;
+}
+.profile-page .achievement-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.profile-page .achievement-table th,
+.profile-page .achievement-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5eaf2;
+  text-align: left;
+  vertical-align: middle;
+}
+.profile-page .achievement-table th {
+  background: #eaf0f8;
+  color: #294b79;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.profile-page .achievement-table th:first-child,
+.profile-page .achievement-table td:first-child {
+  width: 120px;
+  white-space: nowrap;
+}
+.profile-page .achievement-table th:last-child,
+.profile-page .achievement-table td:last-child {
+  width: 170px;
+}
+.profile-page .achievement-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.profile-page .achievement-table tbody tr:hover {
+  background: #f6f9fd;
+}
+.profile-page .no-proof {
+  color: #9aa39c;
+}
+.profile-page .evidence-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: #285a9a;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.profile-page .evidence-link img {
+  display: block;
+  width: 136px;
+  height: 88px;
+  object-fit: contain;
+  border: 1px solid #d9e2ef;
+  border-radius: 3px;
+  background: #f2f6fb;
+}
+.profile-page .evidence-link:hover span {
+  text-decoration: underline;
+}
+.profile-page .evidence-link:focus-visible {
+  outline: 2px solid #315f9f;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .profile-page .content-area {
+    padding: 58px 16px 28px;
+  }
+  .profile-page .content-area .content-topbar h1 {
+    font-size: 1.55rem;
+  }
+  .profile-page .focus-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-page .profile-section-title {
+    margin-top: 30px;
+  }
 }
